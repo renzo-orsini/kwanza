@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="../mystyle.css">
+    <title>Help for the staging page</title>
+  </head>
+  <body>
+    <div id="top-banner">
+      <h1 id="top-title">Help for the staging page</h1>
+    </div>
+    <p>
+      This page can be used to make a preventive check on the files that will be
+      loaded either as a dictionary (or part of it) or as descriptions.
+    </p>
+    <h2>1. Dictionary Check</h2>
+    <p>
+      It is required to insert first the name of the root of the Dictionary to
+      be checked, then the file containing its tree structure (as described
+      in the <a href="general.html">General Help Page</a>), including
+      the possibility of inserting Dictionary fragments separated by semicolon.
+      By pressing the
+      “Check” button the file be loaded and then checked. If any error is found,
+      it will be shown at the top of page, otherwise a correctness message is
+      displayed, and in both cases the page is refreshed.
+    </p>
+    <h2>2. Description Base with Dictionary Check</h2>
+    <p>
+      This operation checks the syntactic correctness of a file containing
+      descriptions with respect to a certain Dictionary.
+    </p>
+    <p>
+      The user first select the Dictionary that will be used for the Descriptions
+      Base, then choose the file containing the descriptions, and finally
+      press the “Check” button. The file is then loaded and checked.
+      If any error is found,
+      it will be shown at the top of page, otherwise a correctness message is
+      displayed, and in both cases the page is refreshed.
+    </p>
+    <h2>3. Simple Description Base Check with list of descriptors</h2>
+    <p>
+      The workflow typical that uses this operation is when one build
+      a description base <em>before</em> giving (or completing) the
+      corresponding Dictionary. For this reason, the check is only on the
+      syntactic correctness of the descriptors without using any Dictionary,
+      and the list of the descriptors found in the descriptions is produced
+      in output, since this could help in the building of the Dictionary.
+      In this first
+      version the list is sorted alphabetically, while in future the system
+      will output a tree structure, inferred by the structures of the
+      descriptions found, to make it easy the building of the Dictionary.
+    </p> 
+    <br/>
+    <div class="topmenu">
+      <div class="center-small">
+	<span class="top-menu-item">
+	  <a href="javascript:window.close();">Close this window</a>
+	</span>
+      </div>
+    </div>
+    <br/>
+    <br/>
+    <br/>
+    <br/>
+  </body>
+</html>
+

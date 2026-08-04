@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"
+	  />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptions Base: Objects & Files</title>
+  </head>
+  <body class="objs">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if --> <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-bas" id="operate-bas" method="post">
+    </form>
+    <form action="operate-voc" id="operate-voc" method="post">
+    </form>
+    <form action="operate-artifacts" id="operate-artifacts" method="post">
+    </form>
+    <div id="top-banner">
+      <h1 id="top-tile">
+	Objects and Files of Descriptions Base ‘<!-- tmpl_var selbas -->’
+      </h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<input type="submit" form="operate-page" class="greenbig" value="Home">
+	<input type="submit" form="operate-bas" class="greenbig" value="Descriptions"> 
+	<input type="button" class="greenbig" onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input type="button" class="greenbig" onclick="window.open('help/objhelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <br/>
+    <b>Functions</b> Objects: <a href="#LoadFile">Load</a>, <a href="#Insert">Insert</a>,
+    <!--<a href="#Replace">Update</a>, <a href="#Delete">Delete</a>,--> <a href="#Search">Search</a>, <a href="#Visualize">Visualize</a>,
+    <a href="#Operations">Other Operations</a>; Files: <a href="#insertfile">Insert</a>, <!--<a href="#remfile">Remove</a>,-->
+    <a href="#listfiles">List</a>, <a href="#cleanfiles">Clean</a>
+    <br/>
+    <p>
+      This Base, with Dictionary ‘<!-- tmpl_var voc -->’, has
+      currently <!-- tmpl_var datadesc -->
+    </p>
+    <a id="LoadFile">
+      <h2>Objects</h2>
+      <h3>1. Load a text file of objects</h3>
+      <p>
+	You can insert a file
+	containing a set of objects with the syntax
+	described <a href="help/general.html#5" target="_blank">in the
+	  general help page</a>.
+      </p>
+      <form action="uploadfileobjs" method="post" enctype="multipart/form-data">
+	<p>
+	  Select the file to load: <input type="file" name="file">
+	</p>
+	<p>
+	  <input type="submit" class="task" value="Load">
+	</p>
+      </form>
+      <hr class="small"/>
+      <a id="Insert">
+	<h3>2. Add a new single object</h3>
+	<form action="insobj" method="post" enctype="multipart/form-data">
+	  <p>
+	    Object identifier: <input type="text" required
+				      name="obj-name"> (unique, must be equal to the corresponding description, if present).
+	  </p>
+	  <p>
+	    Description in natural language: <br/>
+	    <textarea name="object-description" rows="8" cols="40"></textarea>
+	  </p>
+	  <p>
+	    Link or code, if any:  <input type="text"
+					  name="obj-link">
+	  </p>
+	  <p>
+	    Identifier of the object in which it is contained, if any: <input type="text" name="superobj">
+	  </p>
+	  <p>
+	    Add associated files, if needed (images, texts, etc.): 
+	    <input type="file" multiple name="file">
+	  </p>
+	  <input type="submit" class="task" value="Insert">
+	</form>
+	<br/><hr/>
+	<!--
+	<a id="Replace">
+	  <h3>3. Update the object containment hierarchy</h3>
+	  <p>
+	    You can specify the containment hierarchy of objects already inserted. For instance
+	    you can insert two objects and then you can specify that the first one belongs to
+	    the second. In whis way you can insert hierarchies after the relevant objects
+	    have been already insert. This operation works also if a contained object was previously
+	    contained in an other one, so you can rearrange the containment hierarchy.
+	  </p>
+	  <form action="updhier" method="post">
+	    <p>
+	      Identifier of the container object: <input type="text" length="50" name="container">
+	    </p>
+	    <p>
+	      Identifiers of the contained objects, one per line:
+	      <br/>
+	      <textarea name="contained" rows="5" cols="40"></textarea>
+	    </p>
+	    <p>
+	      <input type="submit" class="task" value="Update the containment hierarchy">
+	    </p>
+	  </form>
+	  </br>
+	  <hr class="small"/>
+	  <h3>4. Replace the description in natural language of an object given its identifier</h3>
+	  <p>
+	    The object must be alreay present. Its data will be
+	    replaced by the new ones provided. 
+	    <form action="replobjdesc" method="post">
+	      Identifier: <input type="text" required name="obj-name"> <br/>
+	      New description: <br/>
+	      <textarea name="object-description" rows="8" cols="40"></textarea>
+	      <br/>
+	      <input type="submit" class="task" value="Replace description">
+	    </form>
+	    <br/> <hr class="small"/>
+	    <h3>5. Replace the code of an object given its identifier</h3>
+	  <p>
+	    The object must be alreay present. Its data will be
+	    replaced by the new ones provided. 
+	    <form action="replobjcode" method="post">
+	      Identifier: <input type="text" required name="obj-name"> <br/>
+	      New code: <br/>
+	      <input type="text" name="object-code">
+	      <br/>
+	      <input type="submit" class="task" value="Replace code">
+	    </form>
+	    <br/> <hr class="small"/>
+	    <a id="Delete">
+	      <h3>6. Delete an object given its identifier</h3>
+	      <form action="delobj" method="post">
+		<p>
+		  Remove the object given its identifier. Note: this operation does not
+		  remove any associated file. Only the operation "clean" remove
+		  all the files that are no more associated to objects.
+		</p>
+		<p>
+		  Object identifier: <input type="text" required
+					    name="obj-to-remove">
+		</p>
+		<input type="submit" class="task" name="remove"
+		       onclick="return confirm ('Are you sure?')"
+		       value="Remove the object">
+	      </form>
+	      <br/> <hr/>
+	      -->
+	      <a id="Search">
+		<h2>Objects Search</h2>
+		<h3>Search through identifier</h3>
+		<p>
+		  Here you can search objects through (a part of) their identifier.
+		</p>
+		<form action="object-search" method="post">
+		  <p>
+		    <input type="search" placeholder="Enter the object identifier or part of it"
+			   name="input-data" size="60" required>
+		  </p>
+		  <p>
+		    <input type="submit" class="task" name="objsearch" value="Search">
+		  </p>
+		</form>		
+		<br/> <hr class="small"/>
+		<h3>Search through description in natural language</h3>
+		<p>
+		  Another possibility is to search objects through a few words to be retrieved
+		  in the object description in natural language. This is a full text
+		  search: the words used will be reduced to their root, “stop words” will be
+		  ignored, etc, in a kind of “Google like” search.
+		</p>
+		<form action="text-search" method="post">
+		  <p>
+		    <input type="search" placeholder="Enter the text for the search"
+			   name="input-data" size="60" required>
+		  </p>
+		  <p>
+		    <input type="submit" class="task" name="objsearch" value="Search">
+		  </p>
+		</form>		
+		<br/> <hr/>
+ 		<a id="Visualize">
+		  <form action="op-obj1" method="post">
+		    <h2>Objects visualization</h2>
+		    <p>
+		      It is possible to visualize all the objects present in the Base.
+		    </p>
+		    <input type="submit" name="visall" class="task"
+			   value="Visualize all the objects">
+		    <br/>
+		    <br/> <hr/>
+		    <a id="Operations">
+		      <h2>Global operations</h2>
+		      <p>
+			These operations work on all the objects of the Descriptions Base.
+		      </p>
+		      <input type="submit" name="dwl-objs" class="task"
+			     value="Download all the objects in csv format">
+		      <br/>
+		      <input type="submit" class="task" name="delobjs"
+			     onclick="return confirm ('Are you sure?')"
+			     value="Remove all the objects">
+		      Important note: this operation cannot be undone!
+		      <br/>
+		  </form>
+		  <br/><hr/>
+		  <a id="Files">
+		    <h2>Files</h2>
+		    <p> In this section you can operate on the files (images, texts, etc.) associated to objects.
+		    </p>
+		    <a id="insertfile">
+		      <form action="insert-files" method="post"  enctype="multipart/form-data">
+			<h3>File Insertion</h3>
+			<p>
+			  You can insert one or more file independently from
+			  the objects of the Descriptions Base.
+			</p>
+			<!--
+			  List the identifier of the object (or objects, one per line),
+			  to which the file(s) will be associated:
+			</p>
+	                <textarea name="object-names" rows="8" cols="40"></textarea>
+			-->
+	               <p>
+			  Add the file, or the files (images, texts, etc.): 
+			  <input type="file" multiple name="file">
+			</p>
+			<input type="hidden" name="base-name" value="<!-- tmpl_var selbas -->">
+			<input type="submit" class="task" value="Insert">
+		      </form>
+		      <br/> <hr class="small"/>
+		      <!--
+		      <a id="remfile">
+			<form action="remove-file" method="post">
+			  <h3>File Removal</h3>
+			  <p>
+			    You can remove a file if you know its name.
+			  </p>
+			  <p> 
+			    File to remove: 
+			    <input type="filename" name="file-name" required>
+			  </p>
+			  <input type="submit" 
+				 onclick="return confirm ('Are you sure?')" class="task" value="Remove">
+			</form>
+			<br/> <hr class="small"/>
+			-->
+			<a id="listfiles">
+			<form action="list-files" method="post">
+			  <h3>File List</h3>
+			  <p> This operation lists all the files present in the current Descriptions Base.
+			    <!--
+			  <p> 
+			    <input type="submit" class="task" name="list-one" value="List all the files associated to the object with identifier: ">
+			    <input type="input" name="object-name">
+			    <input type="hidden" name="base-name" value="<!- tmpl_var selbas ->">
+				   </p>
+			  -->
+			  <p>
+			    <input type="submit" class="task" name="list-all" value="List all the files present in the system ">
+			  </p>
+			</form>
+			<br/> <hr class="small"/>
+			<a id="cleanfiles">
+			  <form action="clean-files" method="post">
+			    <h3>Cleaning</h3>
+			    <p>
+			      With this operation you can remove all the files which are not associated to any object.
+			    </p>
+			    <input type="submit" class="task" onclick="return confirm ('Are you sure?')" value="Remove files without objects associated">
+			  </form>
+  </body>
+</html>

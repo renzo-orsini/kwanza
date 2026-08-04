@@ -1,0 +1,61 @@
+mcimages2.lisp
+contains the starting and stopping functions of the system
+(start-web-server, stop-web-server), and the handler (/operate-page)
+to generate the home page of
+the (old) system when an authorized user enter the system.
+
+session.lisp
+contains the functions to check the current session, and the handler to generate
+the REAL front page (for all users), as well as the handler to logout
+an authorized user.
+
+public.lisp
+contains the handlers that calls the functions to perform the searches
+for the generic public users of the system and show them the resulting pages
+
+server-parameters.lisp
+contains the parameters to start correctly the web application by
+checking the environment in which it is executed, and the functions
+to perform the queries to the database.
+
+users.lisp
+contains the basic functions to work on registered users: access,
+password management, creation, etc.
+
+utilities.lisp
+contains basic utilities functions for the database and the system.
+
+queries.lisp
+contains the function to interface the web application with the database
+
+parser.lisp, parserb.lisp
+contains all the functions to parse the various syntaxes of the system
+to insert Descriptors in a Dictionary and Descriptions in a Description Base.
+
+printer.lisp
+contains the functions to pretty print the Descriptions of a Description Base.
+
+dictionary.lisp, data.lisp
+contain all the functions and the handlers to manage the Descriptors of a
+Descriptors Dictionary as well as the entire dictionary.
+
+base-creation.lisp
+contains the functions to create and update a Descriptions Base.
+
+bases.lisp
+contains the handler and the functions to manage a Descriptions Base.
+
+base-query.lisp
+contains the functions to perform queries on a Description Base, either simple or advanced.
+
+artifacts.lisp
+contains the handler and the functions to manage the objects of a Descriptions Base.
+
+files.lisp
+contains the handler and the functions to manage the files associated to objects
+in a Descriptions Base.
+
+publish.lisp
+contains the handler and the functions to make a Descriptions Base accessible to specific
+users in order to update it. To review.
+

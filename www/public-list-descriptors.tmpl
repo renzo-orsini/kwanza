@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptors Found</title>
+  </head>
+  <body class="public">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+   <form action="manage" id="manage" method="post">
+    </form>
+     <div id="top-banner"><h1 id="top-title"> Descriptors Found</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="manage" value="Home">
+	<input class="greenbig" type="submit"
+	      action="action"
+                 onclick="window.history.go(-1); return false;"
+	       form="manage"
+	       value="Go Back"> 
+      </div>
+    </div>
+    <p>
+    The result of your search is:
+    <p>
+    <!-- tmpl_loop datadesc -->
+    <a href="/publicshowdes?input-data=<!-- tmpl_var id -->"><!-- tmpl_var name --></a>
+    &nbsp; &nbsp; <a href="public-show-descriptions?input-data=<!-- tmpl_var id -->">(all descriptions)</a>
+    <br/>
+    <!-- /tmpl_loop -->
+    </p>
+    </p>
+  </body>
+</html>

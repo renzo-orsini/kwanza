@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"
+	  />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="../mystyle.css">
+    <title>General Help</title>
+  </head>
+  <body>
+    <div id="top-banner">
+      <h1 id="top-title">General Help</h1>
+    </div>
+    <h3>Index</h3>
+    <pre>
+      <a href="#1">1. Overview of the model</a>
+      <a href="#1.35">2. Overview of the Kwanza system</a>
+      <a href="#1.5">3. Notation used for the syntax</a>
+      <a href="#2">4. Descriptors syntax</a>
+          <a href="#21">4.1 Examples</a>
+          <a href="#22">4.2 Incremental loading of a dictionary</a>
+      <a href="#3">5. Descriptions syntax</a>
+          <a href="#31">5.1 Example</a>
+          <a href="#32">5.2 Uncertain or incomplete information</a>
+      <a href="#4">6. Queries</a>
+          <a href="#41">6.1 Simple queries</a>
+          <a href="#42">6.2 Advanced queries</a>
+          <a href="#43">6.3 Examples</a>
+      <a href="#5">7. Objects and files</a>
+    </pre>
+    <h3 id="1">1. Overview of the model</h3>
+    <p>
+      The purpose of the model is to provide a way of describing in a seamless way
+      archaeological heterogeneous materials, including parts of two-dimensional or
+      three-dimensional objects, like bas-reliefs, statues etc., as well
+      as textual materials or parts of them.
+    </p>
+    <p>
+      To reach this objective we use a <i>Description</i>,
+      a special structure composed, according to certain rules,
+      with a particular set of terms (each of them composed by one or more words),
+      called <i>Descriptors</i>, and taken from a particular terms repository,
+      called a <i>Descriptors Dictionary</i>.
+    </p>
+    <p>
+      <i>Descriptors</i> can be used to denote anything perceptible, from physical objects to
+      gestures, to subjects performing actions or objects subject to actions.
+      The important thing is that a <i>Descriptors Dictionary</i> is not just a list
+      of <i>Descriptors</i>, but
+      organizes them in two different relations.
+    </p>
+    <p>
+      The first relation is the
+      specialization/generalization hierarchy, for which a <i>Descriptor</i>
+      B can be declared a specialization of a <i>Descriptor</i> A (and A is called a
+      generalization, or <i>Superdescriptor</i> of B, the <i>Subdescriptor</i>),
+      when B describes something in a more
+      detailed way than A. For instance, a <code>longbow</code> is a particular
+      type of <code>bow</code> (that is <code>longbow</code> is a <i>Subdescriptor</i>
+      of <code>bow</code>),
+      which itself is a particular type of <code>weapon</code>,  a
+      <code>war scene</code> is a particular type of <code>scene</code>
+      (that is a <code>war scene</code> is
+      a <i>Subdescriptor</i> of a <code>scene</code>), and so on.
+    </p>
+    <p>
+      For the second relation, a <i>Descriptor</i> B can be declared to be in the
+      context/contained in a <i>Descriptor</i> A,
+      when it describes a part of A or something carried by A, or in
+      some sense, bound to an A. For instance, a <code>bow</code> can be the <code>bow</code> of
+      <code>hunter</code> or of <code>warrior</code>, a <code>war scene</code>
+      can contain <code>warriors</code>
+      and <code>commandants</code> from different armies, a <code>person</code>
+      can have a <code>hat</code>
+      or a <code>robe</code>, a <code>religious ceremony</code>
+      can include several <code>priests</code>, and
+      so on.
+    </p>
+    <p>
+      A <i>Descriptor Dictionary</i> has a so-called <i>Root Descriptor</i>, that “sets” the
+      general context of the descriptions. This could be, for
+      instance, <code>document</code>, which is a generalization of an <code>image</code>, maybe
+      a composite one, composed by smaller <code>scenes</code>, and a <code>text</code>,
+      itself describing a set of <code>scenes</code>. So every <i>Descriptor</i> in a
+      <i>Descriptors Dictionary</i> is “included”
+      inside the <i>Root Descriptor</i>, in the sense that
+      it is connected to it by combining the two relations, that form a kind of
+      “tree”. In other words, all the <i>Descriptors</i> in a <i>Descriptors Dictionary</i>
+      must be “connected” through a chain of either specialization or context
+      to the <i>Root Descriptor</i>.
+    </p>
+    <p>
+      In a <i>Dictionary</i>, in addition to the relations explicitly declared
+      among the <i>Descriptors</i>, derived relations exist among them
+      through the following rules,
+      that descend from the
+      general idea that “each <i>Descriptor</i> can be present in every place where one
+      of its <i>Superdescriptor</i> is allowed” (for instance, we can use a <code>bow</code>
+      in every situation when a <code>weapon</code> can have sense, but not necessarily vice
+      versa):
+      <ol>
+	<li><em>Transitivity of specialization</em><br/> If C is a
+	  specialization of B, and B is a specialization of A, then we
+	  have also that C is a specialization of A. For instance, if
+	  a <code>longbow</code> is a <code>bow</code>, and a <code>bow</code> is a
+	  <code>weapon</code>, then a <code>longbow</code> is
+	  a <code>weapon</code>.
+	</li>
+	<li><em>Containment through specialization</em><br/> If C is
+	  contained in A, and B is a specialization of A, then C can
+	  be contained also in B. For instance, if a <code>hunter</code> can be
+	  present in a <code>hunting scene</code>, then it can also be present in a
+	  <code>lion hunting scene</code>.
+	</li>
+	<li><em>Containment following specialization</em><br/> If C is
+	  a specialization of B, and B is contained in A, then also C
+	  can be contained in A. For instance, if an <code>long bow</code> is a kind
+	  of <code>bow</code>, and a <code>warrior</code> can have a <code>bow</code>,
+	  than he can have also a <code>long bow</code>.
+	</li>
+      </ol>
+    </p>
+    <p>
+      We can finally specify the rules the defines a <i>Description</i>:
+      <i>
+	A Description is a containment structure where every descriptor, taken from the
+	Descriptors Dictionary, is contained in another one, by respecting either
+	the direct or derived relations given by the above rules,
+	a part from the top level descriptor, which is either the Root Descriptor or
+	a specialization of it.
+      </i>
+    </p>
+    <p>
+      In other words, in a <i>Description</i> we use only the containment hierarchy, but
+      using the most specialized possible version of the <i>Descriptors</i>.
+    </p>
+
+    <h3 id="1.35">2. Overview of the Kwanza system</h3>
+    <p>
+      Kwanza is the imperative form of a Luwian verb meaning both “draw” as well as “write”.
+      The system with this name can manage one or more <i>Descriptors Dictionaries</i>.
+      Given a <i>Dictionary</i>, it then can build a <i>Descriptions Base</i> to
+      manage one set of <i>Descriptions</i>, that are built with <i>Descriptors</i> taken from the
+      <i>Dictionary</i>. Each <i>Description</i> will be provided with an identifier, in order to
+      allow the system to distinguish among them. The identifier is a coded string, with
+      a code determined by the user.
+    </p>
+    <p>
+      In a <i>Descriptions Base</i> each <i>Description</i> <i>can</i> be associated to a unique
+      <i>Object</i> (or artefact), a simple way of representing the “thing” described (for instance
+      a picture or a text or some other type of document). The system
+      can manage such <i>Objects</i> in the following ways:
+      <ol>
+	<li>
+	  An <i>Object</i> is stored with an identifier,
+	  a simple description in natural language, and can have
+	  a link or code to a more complex representation of it in an external system.
+	</li>
+	<li>
+	  <i>Objects</i> are simply associated to a <i>Description</i>
+	  by having the <i>same</i> identifier as the <i>Description</i>. In this
+	  way an <i>Object</i> can be associated only to a single <i>Description</i>
+	  and vice versa. This
+	  association can be partial in both directions: in other words, we can have
+	  <i>Descriptions</i> without <i>Objects</i> associated, as well as <i>Objects</i> without
+	  <i>Descriptions</i> associated.
+	</li>
+	<li>
+	  An <i>Object</i> can be associated to one or
+	  more <i>Files</i> (images, texts, videos, etc.). Different
+	  <i>objects</i> can be associated to the same <i>File(s)</i> (for instance a photo can
+	  depict more than one <i>Object</i>, so it is associated to all such <i>Objects</i>).
+	  The system stores such <i>Files</i>, and can show them
+	  either when an associated <i>Object</i> is retrieved or
+	  the <i>Description</i> relative to the associated <i>Object</i>
+	  is retrieved.
+	</li>
+ 	<li>
+	  <i>Objects</i> can contain other <i>Objects</i>, for instance an
+	  <i>Object</i> representing a <code>temple</code>
+	  can contain an <i>Object</i> <code>door</code>, an <i>Object</i>
+	  <code>pediment</code>, etc.
+	  Each <i>Object</i> can be contained
+	  only inside a unique other <i>Object</i>. Important note: currently there are
+	  no limitation or consequences neither
+	  to associate <i>Files</i> to <i>Objects</i> in a containment hierarchy or
+	  to have  <i>Descriptions</i> corresponding to them. This will be studied later.
+	</li>
+     </ol>
+    </p>
+    <p>
+      The system can manage one or more <i>Descriptions Bases</i>, each of them containing
+      a set of <i>Descriptions</i>, <i>Objects</i> and associated <i>Files</i>. Since
+      the focus of the system is mainly on the 
+      <i>Descriptions</i>, it provides more functionalities on them, like sophisticard searches,
+      more complex visualization operators, etc.
+    </p>
+    
+    <h3 id="1.5">3. Notation used for the syntax</h3>
+    <p>
+      In the rest of this help we will use different notations to represent
+      <i>Descriptors</i>, <i>Descriptions</i> and <i>Objects</i>, so that the
+      Kwanza system can read and understand them. For this reason the syntax
+      for all of them will be given in a formal way.
+    </p>
+    <p>
+      To define precisely all these syntaxes we will use the following notation:
+      <ul>
+	<li> A ::= B means: A is defined to be B</li>
+	<li> "text" to specify a text which must be literally
+	  present </li>
+	<li> A... means: A repeated one or more times </li>
+	<li> (A | B) means: either A or B </li>
+	<li> [ A ] means: optionally A (that is, either nothing or A)
+      </ul>
+    </p>
+    <h3 id="2">4. Descriptors</h3>
+    <p>
+      The following syntax can be used to specify a set of related
+      <i>Descriptors</i> inside a <i>Dictionary</i>, both when loading a text file,
+      or when inserting directly a few <i>Descriptors</i> into it. Note that
+      each <i>Descriptor</i> is specified with one or more words,
+      lowercase. By convention, we use only non-plural words, since,
+      as we will see, each <i>Descriptor</i> can be used multiple times
+      in a <i>Description</i> to denote a repeated occurrence of it.
+    </p>
+    <pre>
+      descriptor-specification ::= descriptor-name
+                                      [ "{" subdescriptor... "}" ]
+                                      [ "[" component-descriptor... "]" ]
+      subdescriptor ::= descriptor-specification
+      component-descriptor ::= descriptor-specification
+      descriptor-name ::= word [space word ]...
+      word ::= letter...
+      letter ::= "a" | "b" | "c" | ... (that is, all the letters, lowercase)
+      space ::= " "...
+    </pre>
+    <p>
+      Note that to disambiguate between two or more <i>Descriptors</i>, and a
+      <i>Descriptor</i> with two or more words, <i>Descriptors</i> can be separated
+      either by an optional comma (","), or by writing then on a new
+      line (i.e. by the newline special character). Note that this is not
+      shown in the above notation, but it is freely used in
+      this page.
+    </p>
+    <h4 id="21">4.1 Examples</h4>
+    <h5>Example 1</h5>
+    <pre>
+      scene { hunting, war scene, civil ceremony, religious ceremony }
+    </pre>
+    The <i>Descriptor</i> <code>scene</code> with four subdescriptors are defined. Note
+    the use of the comma. The same specification could have been given in
+    the following way:
+    <pre>
+      scene { hunting
+              war scene
+              civil ceremony
+              religious ceremony }
+    </pre>
+    <h5>Example 2</h5>
+    <pre>
+      hunting [ hunter, animal ]
+    </pre>
+    <p>
+      In a <code>hunting</code> scene, we allow one or more <code>hunter</code>, and one or more
+      <code>animal</code>.
+    </p>
+    <h5>Example 3</h5>
+    <p>
+      The syntax allows to put together different specifications
+      of specializations and components of a single <i>Descriptor</i> as in
+      the following example:
+    </p>
+    <pre>
+      scene { hunting [ hunter
+                        animal ]
+              war scene
+              civil ceremony
+              religious ceremony }
+    </pre>
+    <h5>Example 4</h5>
+    <p>
+      Here we have another example, with a more complex specification.
+      Note that all these specifications
+      could be loaded into the system.
+    </p>
+    <pre>
+      scene { hunting
+                 [ hunter
+                     [ weapon 
+                         { bow
+                           spear } ]
+                   animal ]
+              war scene
+                 [ warrior 
+                     [ weapon 
+                       buckler ] 
+                  commandant 
+                     [ weapon ] ]
+              civil cerimony 
+              religious cerimony }
+         [ person 
+             { hunter
+               warrior
+                  {commandant}} ]
+    </pre>
+    <p>
+      From this example we can note the following facts:
+      <ol>
+	<li>
+	  A <i>Descriptor</i> can appear in different places, like <code>weapon</code> that appear as
+	  component of <code>hunter</code>, <code>warrior</code> and
+	  <code>commandant</code>. Another example is <code>commandant</code>,
+	  which appear as component in a <code>war scene</code> and a specialization of
+	  <code>warrior</code>.
+	  The following important constraint is enforced by the system: <i>each Descriptor
+	    can be a specialization of only one Descriptor</i>.
+	</li>
+	<li>
+	  A <i>Descriptor</i> can be specified incrementally: that is we can
+	  specify several subdescriptors in different places in which
+	  it appears, and it can be the context/container for other
+	  descriptors, in other places. For instance, one could
+	  specify: <code>weapon { bow }</code> in a context and <code>weapon { spear
+	  }</code> in a different context. However, specifying incrementally
+	  could induce the reader to think that the different specifications of
+	  the same <i>Descriptor</i> hold in different context, while this is
+	  not true. Every specification of a <i>Descriptor</i> is collected
+	  together, even if it is given in different places (in the
+	  example given, we have in any context that <code>weapon { bow,
+	  spear }</code>). A common usage is to give a complete
+	  specification the first time a <i>Descriptor</i> is introduced (except
+	  when we want to extend a <i>Dictionary</i> already populated).
+	</li>
+      </ol>
+    </p>
+    <p>
+      Finally note that, in principle one can load into the system  a file
+      starting with the <i>Root Descriptor</i>, and then it could containing all the
+      <i>Descriptors</i> of the <i>Dictionary</i> as a single tree.
+    </p>
+      <h4 id="22">4.2 Incremental loading of a dictionary</h4>
+      <p>
+	Loading a <i>Dictionary</i> in incremental way can simplify the creation of a
+	complex dictionary, as well as can allow several users to collaborate to the
+	building of the same dictionary.
+      </p>
+      <p>
+	So, in practice, a <i>Dictionary</i> can be loaded into the system
+	in different ways:
+	<ol>
+	  <li>
+	    As a single text file or text inserted into the window,
+	    with the <i>Root Descriptor</i>, and all the
+	    other <i>Descriptors</i> as subdescriptors and/or contained in it,
+	    recursively, with a tree-like structure, as in the above
+	    examples.
+	  </li>
+	  <li>
+	    As a set of text files or fragments, each of them with a set of
+	    <i>Descriptors</i> with a tree-like structure, as in the above
+	    examples. At the end of the loading of all these files, the
+	    <i>Dictionary</i> should have a unique, coherent, tree-like
+	    structure of <i>Descriptors</i>.
+	  </li>
+	  <li>
+	    As a set of fragments, as in the case above, eventually collected
+	    in a single file. If collected in a file, each fragment should be separated by the
+	    following one with a semicolon (";").
+	</ol>
+      </p>
+      <p>
+	Beacause of this feature, when a new <i>Descriptions Base</i> is
+	created with a certain <i>Dictionary</i>, the <i>Dictionary</i> is tested for
+	consistency. If the are <i>Descriptors</i> not “connected” with a “chain”
+	of relations to the
+	<i>Root Descriptor</i>, the <i>Base</i> is not created and the <i>Descriptors</i> not
+	connected are shown to the user.
+      </p>
+    <h3 id="3">5. Descriptions</h3>
+    <p>
+      In each <i>Description</i> that we give, we can
+      use all the <i>Descriptors</i> of the  associated <i>Dictionary</i>, but only
+      if we respect all the rules given in section 2.
+    </p>
+    <p>
+      In the rest of this section, we will use as example the
+      following very simple <i>Dictionary</i>:
+      <pre>
+	document 
+	{ image 
+	  text }
+	[ scene 
+	    { hunting 
+	        [ hunter [ weapon { bow
+	                            sword 
+	                            spear } ] 
+ 	          animal ]
+	      war scene 
+	        [ warrior 
+	            [ weapon 
+	              buckler ]
+	          commandant 
+	            [ sword ] ] 
+	      religious ceremony 
+	          { offering ceremony
+	               [ offering ] } 
+	          [ priest ] }
+	     [ person { hunter
+	                warrior 
+	                   { commandant }
+	                priest } ] ]
+      </pre>
+    </p>
+    <p>
+      We are describing documents that can be either images or texts. A document
+      is composed by one or more scenes, that can be >huntings,
+      scenes of war, or
+      religious ceremonies. In a hunting we can have one or more hunters, and
+      each of them can have one or more weapons (bows, swords or spears) and
+      one or more animals.
+      In a war scene there can be one or more warriors and commandants; warriors can have
+      weapons and bucklers, while commandants can have only swords.
+      In a religious ceremony (that can be an offering ceremony or not), we can have priests.
+      In a offering ceremony, we have one or more offerings.
+      Finally, in a scene one or more persons can appear, that is either generic persons or
+      a specific kind of person. 
+    </p>
+    <p>
+      The idea behind a <i>Description</i> is to give a containment structure
+      that shows (at the most specialized level) the components of a
+      represented object, detailing
+      <em>all</em> its aspects, with a path from the higher-level
+      container to the lower level components.
+    </p>
+    <p>
+      For instance, with the previous <i>Dictionary</i>, a <i>Description</i> could
+      be:
+      <pre>
+	image [ war scene 
+	         [ warrior (1) 
+	             [ sword 
+	               buckler ] 
+	           warrior (2) 
+	             [ bow ]] ]
+      </pre>
+    </p>
+    This is the <i>Description</i> of an image of a war scene, with two warriors, one with
+    a sword and a bucker, the other one with a bow.
+    <p>
+    </p>
+    <p>
+      The following points are should be noted from the previous
+      example:
+      <ul>
+	<li>
+	  to be more specific as possible, we use <code>image</code> instead of
+	  <code>document</code>, or <code>sword</code> instead of <code>weapon</code> and so on;
+	</li>
+	<li>
+	  a specific descriptor can appear more than once, as
+	  <code>warrior</code> in the previous example: in this case we simply
+	  distinguish them by adding a number (in the order of which
+	  they appear inside the same container);
+	</li>
+	<li>
+	  each <i>Descriptor</i> must appear inside its immediate
+	  context/container <i>Descriptor</i>; this is needed to give a
+	  complete specification of an object (we are working on an
+	  extension of the model to give partial specification), and
+	  this is useful also to avoid ambiguous <i>Descriptions</i> like
+	  <code>image [bow]</code>, where it is not clear if we are describing a
+	  <code>war scene</code> or a <code>hunting</code>.
+	</li>
+      </ul>
+    </p>
+    <p>
+      We give now the formal syntax of <i>Descriptions</i>, with the same
+      notation previously used.
+      <pre>
+	top-level-description ::= "(" identifier description ")"
+	description ::= descriptor [ "(" number ")" ] 
+	                   ["[" component-description... "]" ] 
+	component-description ::= description
+      </pre>
+    </p>
+    <p>
+      As we can see, excluding the presence of numbers enclosed by
+      parentheses after a <i>Descriptor</i> name, the syntax of a <i>Description</i>
+      is a “subset” of the syntax used in a <i>Dictionary</i> to define <i>Descriptors</i>, as discussed
+      previously. The other important point is that, since a
+      <i>Description</i> is referred to some object, we use a
+      generic string “identifier” that can be used also to identify the object to which
+      the <i>Description</i> is referred. Finally, to allow complex
+      identifiers, the identifier must be enclosed in double quotes, and it is
+      currently stored by the system simply as a string of characters.
+    </p>
+    <h4 id="31">5.1 Example</h4>
+    <p>
+      Here is an example of a file of three <i>Descriptions</i> that can be
+      loaded into the system. The different objects to which the
+      <i>Descriptions</i> are related are simply called “d1”, “d2”, etc.
+      <pre>
+	("d1" image 
+	        [ hunting [ hunter (1)
+	                       [ bow 
+	                         spear ]
+	                    hunter (2) 
+	                       [ bow ] ] ] ) 
+        ("d2" text 
+	       [ offering ceremony 
+	           [ priest (1)
+	             priest (2) 
+	             person ] ] )
+	("d3" image 
+	       [ religious ceremony
+	          [ priest ] ] )
+      </pre>
+      The first <i>Description</i> concerns an image of a hunting scene with two
+      hunters, the first with a bow and a spear, the second with just a bow.
+      The second one concernes a text where an offering ceremony is presented,
+      with two priests and a person which is not clear if is a priest of another kind
+      of person.
+      The third one concerns an image of where the scene is recognized as a religious ceremony
+      with a person, a priest.
+    </p>
+    <h4 id="32">5.2 Uncertain or incomplete information in a description</h4>
+    <p>
+      Sometimes a thing to be described can be incomplete, or not clearly
+      understandable. To cope with incomplete or uncertain
+      informations, we can insert an <em>Uncertain Descriptor</em>
+      inside a <i>Description</i>. The <i>Uncertain Descriptor</i>  is visually
+      represented with its name, followed by the question mark
+      ‘?’. For instance, if we are unsure if a <code>warrior</code> has a <code>buckler</code>,
+      then we could input this fact as:
+      <pre>
+	...  warrior [ buckler ? ] ...
+      </pre>
+    </p>
+    <p>
+      In this case we have an object that is uncertain, but we
+      conjecture that it is buckler. Of course a much more generic
+      description, in which no guess has been done, could simply
+      describe that the warrior has something that is completely
+      unknown, for instance, assuming that in our Descriptors
+      Dictionary we have introduced a very generic <code>object</code>, could be:
+      <pre>
+	...  warrior [ object ? ] ...
+      </pre>
+      Probably this is not very useful, but it can be done.
+    </p>
+    <p>
+      A more useful situation is when we identify partially a
+      container/context object. For instance, we identify a <code>person</code>
+      with a <code>bow</code>, but we cannot classify that <code>person</code> precisely, for
+      instance he could be a <code>warrior</code>, or a <code>hunter</code>, or someone else,
+      not yet classified, that can have a <code>bow</code>. In this case, we can
+      write, for instance:
+      <pre>
+	...  person ?  [ bow ] ...
+      </pre>
+    </p>
+    <p>
+      In this case, inside an uncertain descriptor, we have a bow, an
+      object that could be allowed, for instance, only inside hunters
+      or warriors. This, contrarily to the normal case, is permitted
+      by the following rule:
+    </p>
+    <p>
+      <em>Containment for uncertain information</em><br/> If C can be
+      contained in B, and B is a specialization of A, then C can also
+      be contained in A ?. For instance, If a<code>war scene</code> can contain
+      a <code>warrior</code>, and <code>war scene</code> is a specialization of <code>scene</code>, then
+      a <code>scene ?</code>” can contain a <code>warrior</code> (while a generic scene
+      <em>cannot</em> contain a <code>warrior</code>).
+    </p>
+    <p>
+      We can now give the complete formal syntax of descriptions, by
+      adding uncertain descriptors:
+      <pre>
+	document-description ::= "(" document-id description ")"
+	description ::= descriptor-name [?] 
+	                    [ "(" number ")" ] 
+	                    [ "[" component-description... "]" ] 
+	descriptor-name ::= word [ space word ]...  
+	component-description ::= description
+      </pre>
+    </p>
+    <h3 id="4">6. Queries on Descriptions</h3>
+    <p>
+      Queries are allowed over a <i>Description Base</i>, and can be
+      expressed in two different ways: as simple queries, or advanced
+      queries.
+    </p>
+    <h4 id="41">6.1 Simple queries</h4>
+    <p>
+      Simple queries are a kind of search in which the user writes one
+      or more <i>Descriptors</i>, separated by comma, and then specifies how
+      many of those <i>Descriptors</i> <em>must</em> be present in the
+      returned documents (by default, at least one must be
+      present). This is in some way analogous to the searches
+      performed by the well known web search engines like Google, and the
+      resulting documents, analogously to those tools, are shown in
+      the order of relevance, in this case the number of <i>Descriptors</i>
+      present.
+    </p>
+    <p>
+      However, in contrast with web search engines, here we can use
+      the information about the relations among <i>Descriptors</i> given in
+      the <i>Dictionary</i>: each time we use a generic <i>Descriptor</i>, the
+      search is done for all the documents that contains not only that
+      <i>Descriptor</i>, but also its specializations.
+    </p>
+    <p>
+      For instance, if we want to retrieve all the <i>Descriptions</i> that
+      mention some type of <code>weapon</code>, we can simply perform the search by
+      using the descriptor <code>weapon</code>, and the system will retrieve also
+      all the documents that contains any kind of object specified in
+      the <i>Dictionary</i> as a specialization of <code>weapon</code>, for instance
+      <code>bow</code>, <code>spear</code> and <code>sword</code>. Finally, we can note that this kind
+      of search is performed also in presence of uncertain
+      descriptors.
+    </p>
+    <h4 id="42">6.2 Advanced queries</h4>
+    <p>
+      An advanced query is given instead with a syntax similar to that
+      of a <i>Description</i>. The basic idea is that such a query is a
+      partial specification of a <i>Description</i>, and that all the
+      <i>Descriptions</i> that “match” this partial specification are
+      returned.  Here is the syntax, given in the usual form.
+      <pre>
+	advanced-query ::= query1 | query2 
+	query1 ::= "[" description... "]" 
+	query2 ::= description
+	description ::= descriptor-name [ "[" description... "]" ] 
+	descriptor-name ::= word [ space word ]...
+      </pre>
+    </p>
+    <p>
+      As can be seen from the syntax, a query can or not have a first
+      <i>Descriptor</i> name, followed by contained <i>Descriptor(s)</i>. Moreover,
+      the rule that each <i>Descriptor</i> must appear inside its immediate
+      context/container <i>Descriptor</i> is lifted, so that for instance we
+      can have a query like <code>image [ bow ]</code>, that retrieves all the
+      <i>Descriptions</i> consisting of an image where a bow is contained, be it
+      in a war scene or in hunting.
+    </p>
+    <p>
+      Finally note that the advanced search currently does not
+      substitute more specialized descriptors for more general ones,
+      but this could change in the future.
+    </p>
+    <h4 id="43">6.3 Examples of advanced queries</h4>
+    <p>
+      These queries references the example of <i>Dictionary</i> in section 3.
+    </p>
+    <p>
+      <pre>
+	[ hunter 
+	   [ spear 
+	     bow ] ]
+      </pre>
+    </p>
+    <p>
+      In this case we are searching for a hunting scene where a hunter
+      has <em>both</em> a spear and a bow. As we can see, there is no
+      specification of the containing document, so this retrieves
+      texts as well as images that contains a hunting scene that
+      satisfies the query. Note that the following query:
+      <pre>
+	[ spear 
+	  bow ]
+      </pre>
+      not giving a specific context/container, can be used to
+      retrieve <em>both</em> war and hunting scenes where either a
+      warrior or a hunter has both a spear and a bow.
+    </p>
+    <p>
+      As final example:
+      <pre>
+	text 
+	    [ hunting 
+	         [ hunter
+	           hunter 
+	              [ bow ] ] ]
+      </pre>
+      Here we are searching all texts where there is a hunting with at
+      least two (different) hunters, one of which must have a
+      bow. Note that, differently from the descriptions, the
+      descriptors, even if equal, are not identifier by a number. This
+      is because the hunters can be in any order inside the
+      description.
+    </p>
+    <h3 id="5">7. Objects and Files</h3>
+    <p>
+      As previsously specified, in a <i>Descriptions Base</i> a <i>Description</i> can
+      be uniquely associated to an <i>Object</i>. Moreover, <i>Objects</i> can be associated to
+      several files (and viceversa) and can contain other objects.
+      The only syntax to be described is that used to load a file containing
+      a set of <i>Objects</i> inside the system.
+      <i>Objects</i> can be specified either alone or together with the contained objects.
+      For instance a file containing objects could start with:
+      <pre>
+	("tse"
+	 "Temple south-east of Alacahöyük"
+	 "http://alaca-catalog.tr/tse1"
+	 ("tse-col1"
+	  "First column of the Temple of Alacahöyük"
+          "")
+	 ("tse-door"
+	  "Main door of the Temple of Alacahöyük"
+	  ""
+	  ("tse-door-t-1"
+	   "Tablet number 1 from the main door of the Temple of Alacahöyük"
+	   "http://alaca-catalog.tr/ltab1")
+	  ("tse-door-t-2"
+	   "Tablet number 2 from the main door of the Temple of Alacahöyük"
+	   "http://alaca-catalog.tr/ltab1")))
+	("st1"
+	 "Statue of a Goddess found near the themple 'tse'"
+	 "http://alaca-catalog.tr/stat1")
+	...
+      </pre>
+      This defines an <i>Object</i> temple containing an <i>Object</i> column and an <i>Object</i>
+      door containing two <i>Objects</i> tablets,
+      and an <i>Object</i> which is a statue of a goddess.
+    </p>
+    <p>
+      As said above, the <i>Descriptions</i> of the base that have an identifier identical to one of
+      above <i>Objects</i> are the formal representation of the relative <i>Object</i>. The system
+      will allow to user to load <i>Files</i> associated to the above <i>Objects</i>, showing them
+      when either the <i>Object</i> or the relevant <i>Description</i> are retrieved.
+    <p>
+      As usual, we give the formal syntax for the content of a file of objects.
+      <pre>
+	object-file ::= object ...
+	object ::= "(" identifier description code [ subobject ... ]")"
+	subobject ::= object
+	identifier ::= string
+	description ::= string
+	link ::= string | ""
+	string ::= """ character... """
+      </pre>
+    </p>
+    <br/>
+    <div class="topmenu">
+      <div class="center-small">
+	<span class="top-menu-item">
+	  <a href="javascript:window.close();">Close this window</a>
+	</span>
+      </div>
+    </div>
+    <br/> <br/> <br/> <br/>
+  </body>
+</html>

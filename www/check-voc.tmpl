@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Checking Dictionary “<!-- tmpl_var voc-name -->”</title>
+  </head>
+  <body class="dict">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+   <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-voc" id="operate-voc" method="post">
+    </form>
+    <form action="operate-artifacts" id="operate-artifacts" method="post">
+    </form>
+    <div id="top-banner"><h1 id="top-title">Checking Dictionary “<!-- tmpl_var voc-name -->”</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<input class="greenbig" type="submit"
+	       form="operate-voc"
+	       value="Dictionary"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button" onclick="window.open('help/visbashelp.html');"
+	       value="Help for this page">
+      </div>
+    </diyv>
+    <p>
+      The dictionar “<!-- tmpl_var voc-name -->” has:
+    </p>
+    <p>
+    <!-- tmpl_if uncon -->
+    The following unconnected descriptors (must be fixed before creating a base over this dictionary):
+    <ul>
+    <!-- tmpl_loop uncon -->
+    <li> <a href="/showdes?input-data=<!-- tmpl_var desc -->"><!-- tmpl_var desc --></a> </li>
+    <!-- /tmpl_loop -->
+    </ul>
+    <!-- tmpl_else -->
+    no unconnected descriptors.
+    <!-- /tmpl_if -->
+    </p>
+    <p>
+    <!-- tmpl_if rsubs -->
+    The following descriptors recursively defined as subdescriptors
+    (this is an error which must be corrected):
+    <ul>
+    <!-- tmpl_loop rsubs -->
+    <li> <a href="/showdes?input-data=<!-- tmpl_var desc -->"><!-- tmpl_var desc --></a> </li>
+    <!-- /tmpl_loop -->
+    </ul>
+    <!-- tmpl_else -->
+    no recursively defined subdescriptors.
+    <!-- /tmpl_if -->
+    </p>
+    <p>
+    <!-- tmpl_if rconts -->
+    The following descriptors recursively defined as contained within them
+    (this could be an error on not, depending on the conventions used to define the dictionary):
+    <ul>
+    <!-- tmpl_loop rconts -->
+    <li> <a href="/showdes?input-data=<!-- tmpl_var desc -->"><!-- tmpl_var desc --></a> </li>
+    <!-- /tmpl_loop -->
+    </ul>
+    <!-- tmpl_else -->
+    no recursively contained descriptors.
+    <!-- /tmpl_if -->
+    </p>
+  </body>
+</html>

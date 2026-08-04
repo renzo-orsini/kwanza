@@ -1,0 +1,116 @@
+Questa pagina è scritta come una serie di decisioni che possono essere prese, seguite ognuna
+da vantaggi e svantaggi. Successivamente si discutono più in dettagli gli aspetti implementativi
+e il relativo impatto sull'utilizzatore implicati da ogni decisione.
+
+Decisioni
+=========
+
+D1) Avere basi "miste", dove una descrizione può essere associata ad un documento inserito,
+    o a un link a un documento oppure solo un generico identificatore non collegato a nulla.
+
+Vantaggi:
+
+1) Semplifichiamo le Basi e aumentiamo la loro flessibilità se non distinguiamo più
+fra i tre tipi (Simple, Linked, Embedded)
+
+2) Ampliamo (non poco) le funzionalità del sistema permettendo di avere basi con documenti misti
+
+Svantaggi: non ne vedo di particolari
+
+--------
+
+D2) Possiamo associare ad una descrizione più documenti (ad es. foto riprese da diverse angolazioni,
+    documento di testo translitterato in modi diversi e/o con formati diversi (XML e testo, ad esempio)
+    o con traduzioni, ecc.
+
+Vantaggi:
+
+1) Ampliamo le funzionalità, diventa un vero repository di oggetti
+
+2) Permettiamo allo studioso di accedere a tutti gli aspetti del documento
+
+Svantaggi: diventa un pochino più complesso l'inserimento dei dati, ma è "molto fattibile"
+
+--------
+
+D3) Permettiamo di associare più descrizioni allo stesso documento. In particolare:
+    D3.1) Distinguiamo parti del documento a cui sono associate le diverse descrizioni
+          (queste parti possono essere collegate direttamente a un frammento di un documento,
+	   come una parte di immagine o un pezzo del testo)
+    D3.2) Permettiamo di avere semplicemente lo stesso documento con più descrizioni.
+    D3.3) Permettiamo entrambe le possibilità
+
+Vantaggi D3.1:
+
+1) Rimane l'univocità dell'associazione di una descrizione ad un "qualcosa"
+
+Svantaggi D3.1:
+
+1) Occorre "inventare" una notazione per individuare parti di un documento e poi implementarla
+
+2) Tipicamente questa "notazione" dovrà essere diversa per ogni tipo di documento. Non
+   banale l'implementazione sulle immagini.
+
+Vantaggi D3.2:
+
+1) Molto più semplice da realizzare, non c'è da implementare nulla di particolare
+
+Svantaggi D3.2
+
+1) Non si capisce se abbiamo descrizioni diverse di un documento, se le descrizioni
+   sono alternativo, o se si riferiscono a parti diverse e a quali parti si riferiscono
+
+Per il caso D3.3 ovviamente si sommano sia i vantaggi che gli svantaggi.
+
+--------
+
+
+
+Aspetti implementativi e di uso dell'applicazione
+=================================================
+
+Per il caso D1:
+(quindi associazione 1:1 fra descrizioni e documenti, parziale in entrambe le direzioni)
+
+Quando si inserisce una descrizione di un documento possiamo fare in due modi diversi:
+
+1) dare sempre un identificatore di documento e poi stabilire le eventuali associazioni dopo,
+   in altro modo;
+2) dare a volte un id a volte il nome di un documento e a volte il link (così poi non
+   c’è bisogno di avere un meccanismo di associazione documento-descrizione)
+
+1) Vantaggi: omogeneo, semplice da capire e in alcuni casi più pratico inserire dati
+   Svantaggi: in generale un pochino più complesso inserire i dati da parte dell'utente
+
+2) Vantaggi: più semplice inserire i dati
+   Svantaggi: si rischia di fare un po’ più di confusione
+
+Per il caso D1+D2:
+(quindi associazione 0:N fra descrizioni e documenti)
+Qui c'è un unica scelta che mi sembra ragionevole: dare ad ogni descrizione un identificatore
+unico, e poi caricare i documenti specificando l'identificatore di descrizione a cui si
+riferiscono. Sarebbe però utile poter associare dei metadati ai vari documenti caricati.
+Qui si entra in un ambito un po’ complesso. Quali metadati, come specificarli?
+Diventa anche più complicato per l'utente, ma comunque può essere informazione utile.
+Si può trovare uno standard adottabile, oppure possiamo inventarci una soluzione ad hoc.
+
+Per il caso D1+D2+D3.1
+Bisogna introdurre qualche meccanismo per individuare le parti di un documento, il che può
+essere complesso per i documenti immagine, ma si può vedere di usare un tool tipo annotator
+(o come cavolo si chiama). Con un po’ di ingegno si può anche inventare un metodo semplice ad hoc.
+
+Per il caso D1+D2+D3.2
+Bisogna associare un identificatore anche al documento, per poter stabilire le corrispondenze
+con le descrizioni. A questo punto si può anche aggiungere un forma di metadati per i vari
+documenti.
+
+Per il caso D1+D2+D3.3
+Valgono le considerazioni dei due punti precedenti.
+
+NOTA IMPORTANTE
+Non è necessario implementare tutto subito, ma si può procedere per gradi. Ad esempio
+usando l'approccio 1 per l'implementazione della decisione D1, successivamente si può implementare
+D2 senza metadati, e poi fermarci qui, oppure successivamente implementare i metadati e/o un qualche D3.
+
+
+

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Dictionary Page</title>
+  </head>
+  <body class="dict">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <div id="top-banner">
+      <h1 id="top-title">Descriptors Dictionary ‘<!-- tmpl_var selvoc -->’
+      </h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<form action="operate-page" method="post"><input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">
+	  <input type="submit" class="greenbig" value="Home"> 
+	  <input type=button class="greenbig" onclick="window.open('help/general.html');" value="General Help">
+	  <input type=button class="greenbig" onclick="window.open('help/vochelp.html');" value="Help for this page">
+	</form>	
+      </div>
+    </div>
+    <br/>
+    Functions: <a href="#LoadFile">Load file</a>, <a href="#Insert">Insert Fragment</a>,
+    <a href="#Rename">Rename Descriptor</a>, <a href="#Search">Search</a>, 
+    <a href="#Visualize">Visualize Dictionary</a>, <a href="#Operations">Other Operations</a>
+    <br/>
+    <p>
+      The Dictionary ‘<!-- tmpl_var selvoc -->’ currently has <!-- tmpl_var datadesc -->
+    </p>
+    <a id="LoadFile">
+    <h2>A. Descriptors insertion and renaming</h2>
+    In this section one can insert, even incrementally, new descriptors in the Dictionary, or rename existing ones.
+    Note that the removal of a descriptor is not allowed for the time being.    
+    <h3>1. Load a text file of descriptors</h3>
+    <p>
+      With this operation you can insert  a set of descriptors in the Dictionary.
+      The Dictionary can be empty or can contain already a set of descriptors.
+    </p>
+    <p>
+      To allow the incremental building of a Dictionary,
+      the part of the dictionary inserted can have already existing descriptors.
+      Only the insertions not already done are performed, so existing
+      descriptors are ignored. In any case,
+      the check of the correctness of the operation is always
+      performed.
+    </p>
+    <p>
+      The descriptors in the file should have a tree structure, as discussed in
+      <a href="help/general.html" target="_blank">the general help page</a>.
+    </p>
+    <form action="upload1" method="post" enctype="multipart/form-data">
+      <p>
+	Select the file to load: <input type="file" name="file">
+      </p>
+      <p>
+	<input type="submit" class="task" value="Load">
+      </p>
+    </form>
+    <hr class="small"/>
+    <a id="Insert">
+    <h3>2. Insert directly fragment of a tree structure of descriptors</h3>
+    <p>
+      This operation inserts a tree structure of descriptors with the same syntax of
+      text files: the only difference
+      is that the structure is not in a file but is given directly in the below field.
+      This is typically used to insert small fragments in an already existing dictionary.
+    </p>
+    <form action="inspart" method="post">
+      Structure to insert:
+      <p>
+      <textarea name="block-to-insert" rows="8" cols="65"></textarea>
+      </p>
+      <p>
+	<input type="submit" class="task" value="Insert the structure">
+      </p>
+    </form>
+    <hr class="small"/>
+    <a id="Rename">
+    <h3>3. Rename a descriptor</h3>
+    <form action="rendes" method="post">
+      <p>
+	Rename the Descriptor: <input type="text" size="40" required name="from">
+      </p>
+      <p>
+	as the new Descriptor: <input type="text"  size="40" required name="to">
+      </p>
+      <p>
+	<input type="submit" class="task" value="Rename">
+      </p>
+      <p>
+	The new name will be automatically and immediately replaced in all
+	the previous instances of the old name.
+      </p>
+      <p>
+	Note that this operation can be performed even if the Dictionary is used in some existing
+	Description Base. In this case the renaming will be performed automatically in all the Description Bases
+	that use this Dictionary.
+      </p>
+    </form>
+    <hr/>
+   <a id="Search">
+       <h2>B. Descriptors Search & Visualization</h2>
+      <form action="search-voc" method="post">
+	<p>
+	  Here you can search all the descriptors of the dictionary by giving (a part of) the name.
+	</p>
+	<p>
+	  Input :
+	   <input type="search" placeholder="Enter the text  (at least 2 characters)"
+		  name="input-data" minlength="2" size="60" required>
+	</p>
+ 	<p>
+	  <input type="submit" class="task" name="dicsearch" value="Search">
+	</p>
+     </form>
+    <a id="Visualize">
+    <form action="op-voc1" method="post">
+      <input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">
+      <p>
+	These operations shows all the Descriptors of the Dictionary either as
+	a single tree structure whose root is the Root Descriptor
+	(with subdescriptors and components descriptors), or as a separated set of
+	trees, first all the specialization trees, then all the containement trees,
+	ordered alphabetically by the root, or, finally, 
+	as an alphabetically ordered list of Descriptors.
+      </p>
+      <input type="submit" class="task" name="vistree"
+	     value="Show all the descriptors as a single tree">
+      <br/>
+      <input type="submit" class="task" name="vissmart"
+	     value="Show all the descriptors as a separated set of trees">
+      <br/>
+      <input type="submit" class="task" name="visalfa"
+	     value="Show all the descriptors in alphabetical order">
+      <br/>
+      <br/>
+      <hr/>
+      <a id="Operations">
+      <h2>C. Operations on the Dictionary</h2>
+      <p>
+	These operations work globally on the Dictionary together with all its descriptors.
+      </p>
+      <input type="submit" class="task" name="rename" value="Rename the dictionary with the new name:">
+      <input type="text" name="newname" size="40">
+      <br/>
+      <input type="submit" class="task" name="crea"
+	     value="Clone the entire Dictionary in the new Dictionary with name:">
+      <input type="text" name="clone" size="40">
+      <br/>
+      <input type="submit" name="over-voc" class="task"
+	     value="Check overspecified context/containment relations between descriptors">
+      <br/>
+      <input type="submit" name="check-voc" class="task"
+	     value="Check dictionary for correctness">
+      <br/>
+      <input type="submit" class="task" name="dwl-voc"
+	     value="Download all the descriptors of the Dictionary in csv format">
+      <br/>
+      <input type="submit" class="task" name="deldes" onclick="return confirm ('Are you sure?')"
+	     value="Remove all the descriptors of the Dictionary, except the Root Descriptor">
+      Important note: this operation cannot be undone!
+      <br/>
+      <input type="submit" class="task" name="delete" value="Remove the whole Dictionary"
+	     onclick="return confirm ('Are you sure?')">
+      Important note: this operation cannot be undone!
+    </form>
+    <br/>
+    <hr/>
+    <br/>
+    <br/>
+  </body>
+</body>
+</html>

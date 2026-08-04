@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="../mystyle.css">
+    <title>Help for the Object & Files of the Descriptions Base page</title>
+  </head>
+  <body>
+    <div id="top-banner">
+      <h1 id="top-title">Help for the Objects & Files page</h1>
+    </div>
+    <p>
+      From this page one can operate on the <i>Objects</i> and the associated <i>Files</i> of
+      a <i>Descriptione Base</i>. For the <i>Objects</i>, one can search
+      them through (a part of) their identifier, insert
+      or update them in different ways, visualize them and perform a few global
+      operation on them.
+      For the <i>Files</i>, one can insert or remove them, as well as list them.
+      Since <i>Objects</i> associated to <i>Files</i> can be removed, one or
+      more <i>Files</i>
+      can be present in the <i>Descriptions Base</i> without any <i>Object</i> associated.
+      For this reason, a “Cleaning” operation is available to remove such
+      unassociated <i>Files</i>.
+    </p>
+    <h2>Objects</h2>
+    <h3>Search Objects</h3>
+    <p>
+      This operation allows to search the objects giving (any part of) their identifier.
+    </p>
+    <h3>Object Insertion and Update</h3>
+     <p>
+       An <i>Object</i> can be inserted in two different ways: adding a set of
+       <i>Objects</i> through
+       a text file, or adding a single <i>Object</i> (possibly together
+       with a set of <i>Files</i>
+       associated to it).       
+     </p>
+    <p>
+      The formal syntax to write <i>Objects</i> in a text is defined in
+      the <a href="general.html">General Help Page</a>. 
+    </p>
+    <p>
+      The part to insert a single <i>Object</i> has a field to insert the
+      <i>Object</i> identifier,
+      a description in natural language and possibly a link, or code that refers
+      to the <i>Object</i> in some external system. If the
+      created  <i>Object</i> is part of another,
+      already inserted one, one can give the identifier of the container <i>Object</i>.
+      Finally, one can directly associate more than one <i>Files</i> to the newly
+      created <i>Object</i>.
+    </p>
+    <p>
+      For updating, one can update the natural language description of an <i>Object</i>,
+      its link or code, or delete the <i>Object</i>. In all the cases, the <i>Object</i>
+      identifier must be specified.
+    </p>
+    <h3>Object visualization</h3>
+    <p>
+      The first operation allow the visualization of an <i>Object</i> given its identifier.
+      The second one list all the <i>Objects</i> of the <i>Descriptions Base</i>.
+    </p>
+    <p>
+      The first operation download the list of all the <i>Objects</i> of the
+      <i>Descriptions Base</i>
+      in CSV format, to edit them with a program like a Spreadsheet Editor.
+      The second one, which cannot be undone, remove all the <i>Objects</i> from the
+      <i>Descriptions Base</i>.
+    </p>
+    <h2>Files</h2>
+    <h3>File insertion and removal</h3>
+    <p>
+      Since a <i>File</i> can be associated to more than one <i>Object</i>, one can insert
+      one or more <i>Files</i> specifying the identifier(s) of the <i>Object(s)</i> to which
+      they will be associated. Note that the name of the <i>File(s)</i> inserted
+      will be stored into the system together with its content.
+    </p>
+    <p>
+      The name of the <i>File</i>, if known, can be used to remove it.
+      Otherwise one can list all the <i>Files</i> by using the operators of the next
+      section.
+    </p>
+    <h3>File listing</h3>
+    <p>
+      In this section one can list all the <i>Files</i> associated to a
+      certain <i>Object</i>,
+      given the <i>Object</i> identifier.
+      A second possibility is simply to list all the <i>Files</i> present in the
+      <i>Descriptions Base</i>.
+      They are listed together with all the objects associated to them, if present.
+    </p>
+    <h3>Cleaning</h3>
+    <p>
+      <i>Files</i> can be inserted only together with <i>Objects</i>, but it can happen that
+      a file become "orphaned", when it is associated only to an <i>Object</i> and that
+      <i>Object</i> is removed. With this operation one can remove all the
+      <i>Files</i> without
+      <i>Object</i> associated.
+    </p>
+   <br/>
+    <div class="topmenu">
+      <div class="center-small">
+	<span class="top-menu-item">
+	  <a href="javascript:window.close();">Close this window</a>
+	</span>
+      </div>
+    </div>
+    <br/> <br/> <br/> <br/>
+  </body>
+</html>
+

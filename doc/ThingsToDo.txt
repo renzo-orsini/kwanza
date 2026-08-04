@@ -1,0 +1,9 @@
+1. Implement the general search function and the resulting pages.
+
+2. Control that the other searches are correct:
+   2.1 Open each object from the descriptor (?)
+
+3. Check that the rest of the system is correct, and that the number of returned objects
+is correct.
+
+

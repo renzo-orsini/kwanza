@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Results</title>
+  </head>
+  <body class="public">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+   <form action="manage" id="manage" method="post">
+    </form>
+     <div id="top-banner"><h1 id="top-title"> Descriptors, Descriptions and Objects Found</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="manage" value="Home">
+	<input class="greenbig" type="submit"
+	      action="action"
+                 onclick="window.history.go(-1); return false;"
+	       form="manage"
+	       value="Go Back"> 
+      </div>
+    </div>
+    <!-- tmpl_if descriptors -->
+    <h2>Descriptors found:</h2>
+    <p>
+    <!-- tmpl_loop descriptors -->
+    <a href="/publicshowdes?input-data=<!-- tmpl_var id -->"><!-- tmpl_var name --></a>
+    <br/>
+    <!-- /tmpl_loop -->
+    </p>
+    <!-- /tmpl_if -->
+
+      <!-- tmpl_if objdesc -->
+    <h2>Objects with descriptions found:</h2>
+    <p>
+      <!-- tmpl_loop objdesc -->
+      <a href="/public-vis-base?description=<!-- tmpl_var oname -->"><!-- tmpl_var oname --></a>
+      <!-- tmpl_if hasdesc --> (described)
+      <!-- tmpl_else --> This object has still no description!
+      <!-- /tmpl_if -->
+      <p><!-- tmpl_var odesc --></p>
+      <!-- tmpl_if hasoref --><!-- tmpl_var oref --><br/><!-- /tmpl_if -->
+      <!-- tmpl_if hasfiles -->
+      <!-- tmpl_var numf -->
+      <!-- /tmpl_if -->
+      <!-- tmpl_if cont-in --><br/>(contained in <a href="/public-vis-base?description=<!-- tmpl_var cont-in -->"><!-- tmpl_var cont-in --></a>)<!-- /tmpl_if -->
+    </p>
+    <hr class="small">
+    <!-- /tmpl_loop -->
+    <!-- /tmpl_if -->
+
+    <!-- tmpl_if objnodesc -->
+    <h2>Objects without descriptions found:</h2>
+    <p>
+      <!-- tmpl_loop objnodesc -->
+      <a href="/public-show-artifact?input-data=<!-- tmpl_var oname -->"><!-- tmpl_var oname --></a>
+      <!-- tmpl_if hasdesc --> (described)
+      <!-- tmpl_else --> This object has still no description!
+      <!-- /tmpl_if -->
+      <p><!-- tmpl_var odesc --></p>
+      <!-- tmpl_if hasoref --><!-- tmpl_var oref --><br/><!-- /tmpl_if -->
+      <!-- tmpl_if hasfiles -->
+      <!-- tmpl_var numf -->
+      <!-- /tmpl_if -->
+      <!-- tmpl_if cont-in --><br/>(contained in <a href="/public-show-artifact?input-data=<!-- tmpl_var cont-in -->"><!-- tmpl_var cont-in --></a>)<!-- /tmpl_if -->
+    </p>
+    <hr class="small">
+    <!-- /tmpl_loop -->
+    <!-- /tmpl_if -->
+
+    <!-- tmpl_if has-descs -->
+    <h2>Descriptions without objects found:</h2>
+    <p>
+      <!-- tmpl_var descs -->
+    </p>
+    <!-- /tmpl_if -->
+
+ 
+  </body>
+</html>

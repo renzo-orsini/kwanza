@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="../mystyle.css">
+    <title>Help for the Descriptions Base page</title>
+  </head>
+  <body>
+    <div id="top-banner">
+      <h1 id="top-title">Help for the Descriptions Base page</h1>
+    </div>
+    <p>
+      From this page one can load or modify a <i>Descriptions Base</i>,
+      visualize its content, or perform one of the global operations
+      on it. In addition, it allows the user to query a <i>Descriptions Base</i>,
+      either in a simple or in an advanced way. The help for the
+      queries is given in the
+      <a href="general.html#4">relevant section</a> of
+      the <a href="general.html">General Help Page</a> to which the
+      reader is directed to see also examples of queries.
+    </p>
+    <h2>Data Insertion and Update</h2>
+    <p>
+      This section allows the user to load or update a <i>Descriptions Base</i> in
+      three different ways and to delete a <i>Description</i> given its identifier.
+    </p>
+    <p>
+      The first way of inserting is by loading a text file containing one or more
+      <i>Descriptions</i>. The syntax that can be used is thoroughly discussed
+      in the <a href="general.html">General Help Page</a>. Of course,
+      one can load as many text files as it is needed to populate the
+      <i>Descriptions Base</i>.
+    </p>
+    <p>
+      For each <i>Description</i>, the identifier is checked to be
+      different from any other <i>Description</i> in the
+      <i>Descriptions Base</i>. Moreover, the identifier is also used
+      to retrieve the associated <i>Object</i> if it exists into the
+      <i>Descriptions Base</i>
+    </p>
+    <p>
+      The second way is by inserting directly a <i>Description</i>,
+      by giving the identifier of the <i>Description</i> with the same
+      syntax given for
+      a <i>Description</i> in the fist operation. In this case, one can optionally
+      create immediately the corresponding <i>Object</i> by writing
+      a simple description in natural language of it and its link, as well
+      as insert, if needed, the relevant <i>Files</i>.
+    </p>
+    <p>
+      The third one allosw the user to replace an already
+      existing <i>Description</i>.  In this case we must give the <i>Description</i>
+      identifier, and the whole <i>Description</i> with
+      the usual syntax, that
+      overwrites completely the previous <i>Description</i>.
+    </p>
+    <p>
+      Finally, as said above, one can delete permanently a <i>Description</i> by giving its
+      identifier.
+    </p>
+    <h2>Object and Files</h2>
+    <p>
+      This section summarize how many <i>Objects</i> and <i>Files</i> the
+      <i>Descriptions Base</i> contains,
+      then presents a button to go the the relevant page, that allows the user to
+      manage them.
+    </p>
+    <h2>Data Visualization</h2>
+    <p>
+      This section of the page gives the possibility of retrieving a
+      <i>Description</i>, given its identifier, or to
+      dump the entire sets of <i>Descriptions</i> of a <i>Descriptions Base</i>.
+    </p>
+    <p>
+      The first possibility is very simple, the user is required to
+      give the identifier provided when the <i>Description</i> was
+      loaded. If this exists, by pressing the corresponding button the
+      <i>Description</i> will be shown.
+    </p>
+    <p>
+      The second possibility, that must be used with caution when the
+      <i>Base</i> contains hundreds or thousands of <i>Descriptions</i>, allows the user
+      the see all the <i>Descriptions</i> present
+      in it.  An alternative is to use the query section, to retrieve
+      only the <i>Descriptions</i> that satisfy the search criteria.
+    </p>
+    <h2>Global operations</h2>
+    <p>
+      The last section includes a set of operators that work on the
+      entire <i>Descriptions Base</i>.
+    </p>
+    <ol>
+      <li>
+	Rename the <i>Base</i>. The new name must be provided, and must be
+	different from any existing <i>Base</i> name.
+      </li>
+      <li>
+	Download all the <i>Descriptions</i> of the <i>Base</i> in CSV format. This
+	is useful if one wants to modify a <i>Base</i> through a Spreadsheet
+	Editor (CSV is the standard exchange data format for Databases
+	and Spreadsheets).
+      </li>
+      <li>
+	Remove all the <i>Descriptions</i> from a <i>Base</i>. This cleans entirely
+	a <i>Base</i>.  The operation is undoable: once the <i>Descriptions</i> are
+	removed, there is no way of recovering them.
+      </li>
+      <li>
+	Remove the <i>Base</i>. This operation is undoable.
+      </li>
+    </ol>
+    <h2>Publish/Unpublish</h2>
+    <p>
+      This experimental feature allows the user to make public the <i>Descriptions Base</i>
+      so that any people can only query it and retrieve its  <i>Descriptions</i>.
+    </p>
+    <br/>
+    <div class="topmenu">
+      <div class="center-small">
+	<span class="top-menu-item">
+	  <a href="javascript:window.close();">Close this window</a>
+	</span>
+      </div>
+    </div>
+    <br/> <br/> <br/> <br/>
+  </body>
+</html>
+

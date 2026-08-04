@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="../mystyle.css">
+    <title>Help for the Dictionary page</title>
+  </head>
+  <body>
+    <div id="top-banner">
+      <h1 id="top-title">Help for the Dictionary page</h1>
+    </div>
+    <p>
+      This page allows the user to work on the <i>Dictionary</i> specified in the
+      page title, and it is divided in 3 main sections: the first one to
+      insert data on the <i>Dictionary</i> or change them, the second one to show the
+      <i>Descriptors</i> of the <i>Dictionary</i> in  different ways, and finally
+      the last one to perform a set of operations that affect the whole
+      <i>Dictionary</i> .
+    </p>
+    <p>
+      It is important to note a couple of points:
+      <ul>
+	<li>
+	  No operation is provided to remove <i>Descriptors</i> from a <i>Dictionary</i>. This is
+	  because the operation can leave a <i>Dictionary</i> in an inconsistent state (and
+	  would be problematic if the <i>Dictionary</i> is used by a <i>Description Base</i>). So,
+	  to restructure a <i>Dictionary</i> , one could save all its entries (obtained
+	  by visualizing its three structure) in a text file, modify the file,
+	  remove the current entries and then reloading it completely.
+	</li>
+	<li>
+	  It is possible to add new <i>Descriptors</i> to a <i>Dictionary</i> even if it is used
+	  by some <i>Descriptions Base</i>, since additions do not disrupt the
+	  existing <i>Descriptions</i>.
+	</li>
+      </ul>
+    </p>
+    <h2>Data Insertion and Update</h2>
+    <p>
+      There are two possibilities for inserting <i>Descriptors</i> in the <i>Dictionary</i>. The
+      first is through a file, containing a tree structured list of <i>Descriptors</i>, as
+      thoroughly discussed in the <a href="general.html">General Help Page</a>.
+    </p>
+    <p>
+      The second one is by inserting directly a text, written with the same syntax
+      used for files (that is containing a tree-structured set of <i>Descriptors</i>).
+     </p>
+    <p>
+      Note that, to allow incremental insertions, both operations do not insert already
+      existent <i>Descriptors</i>, so that you can safely insert any kind of fragment of
+      the <i>Dictionary</i>, without worrying about <i>Descriptors</i> already inserted.
+    </p>
+    <p>
+      If some error arises when the data are inserted, the relevant error message is displayed,
+      the operation is not performed and the page is redisplayed. Otherwise, a message
+      is shown specifying that the insertion has been performed, and the page is redisplayed to
+      perform some other operation on the <i>Dictionary</i>.
+    </p>
+    <p>
+      Note that during the insertion, the only check that is performed is that each
+      <i>Descriptor</i>
+      has at most one superdescriptor. The check that a <i>Dictionary</i> is fully connected,
+      that is that each descriptor, except the root descriptor, has either at most
+      one super-descriptor, and
+      that there is a path from it to the <i>Dictionary</i> <i>Root Descriptor</i>,
+      is performed the first time the <i>Dictionary</i>
+      is used to build a new <i>Description Base</i>, or when explicitly
+      required by the user with the
+      corresponding button, that will be inserted in the near future in this page.
+    </p>
+    <p>
+      The third operation in this section allows the user to rename a <i>Descriptor</i>.
+      This is a safe
+      operation that can be always done. The user must specify the old name and the new name.
+      When the “Rename” button is pressed, the <i>Descriptor</i> name will be changed both
+      in the <i>Dictionary</i>
+      and also in the <i>Descriptions Bases</i> that use this Dictionary, <i>If</i> any.
+    </p>
+    <h2>Data Visualization</h2>
+    <p>
+      This section of the page allows the user to search a set of descritors giving a part
+      of their name,
+      or display the entire
+      structure of the Dictionary in three
+      different ways:
+      <ol>
+	<li>
+	  the first way is with a single  tree-structured form:
+	  this can be inspected to see the structure of the
+	  dictionary, as well as can be copied and pasted in an external file,
+	  in order to modify off-line
+	  the dictionary and reload it later in the system.
+	</li>
+	<li>The second way shows separately the different specialization hierarchies
+	  holding among the <i>Descriptors</i>, and the the containment hierarchies.
+	  Each hierarchy shows first the ancestor of that particular hierarchy and
+	  all <i>Descriptors</i> belonging to it. When a <i>Descriptor</i> has
+	  no subdescriptors or contains other <i>Descriptors</i>, it is shown alone.
+	  </li>
+	<li>
+	  The third way, which is more practical to quickly find a certain
+	  <i>Descriptor</i> in the <i>Dictionary</i> through its name, is
+	  in alphabetical order, and each element is linked to its super-descriptor
+	  (and to all the descriptors in which it is contained).
+	</li>
+      </ol>
+      In all the cases, including the list of <i>Descriptors</i> found with a search,
+      each <i>Descriptor</i> listed can be clicked to inspect all its relations with
+      other <i>Descriptors</i>.
+    </p>
+    <h2>Global Operations</h2>
+    <p>
+    The so-called “global operations” work on the entire <i>Dictionary</i>, and are the following.
+    </p>
+    <ol>
+      <li>
+	Rename the <i>Dictionary</i>. The new name must be provided, and
+	must be different from any
+	existing <i>Dictionary</i> name.
+      </li>
+      <li>
+	Clone the <i>Dictionary</i>. This operation copies a <i>Dictionary</i>,
+	together with all its descriptors.
+	One must specify the name of the new copy, which must be different from any
+	existing <i>Dictionary</i> name.
+	This operation can be useful to experiment with modifications to a <i>Dictionary</i>
+	before adding them to an existing <i>Dictionary</i>.
+      </li>
+      <li>
+	Download all the <i>Descriptors</i> of the <i>Dictionary</i> in CSV format.
+	This is useful if
+	one wants to modify a <i>Dictionary</i> through a Spreadsheet Editor
+	(CSV is the standard exchange data
+	format for Databases and Spreadsheets).
+      </li>
+      <li>
+	Remove all the <i>Descriptors</i> from a <i>Dictionary</i>.
+	This operation cleans entirely a <i>Dictionary</i>, a part from its
+	<i>Root Descriptor</i>. The important thing to note is that this operation is
+	not allowed if a <i>Dictionary</i>
+	is used in some <i>Descriptions Base</i>.
+	  The operation is undoable: once the <i>Descriptors</i> are removed,
+	there is no way of recovering them.
+      </li>
+      <li>
+	Remove the <i>Dictionary</i>.  The important thing to note is that
+	this operation is not allowed if a <i>Dictionary</i>
+	is used in some <i>Descriptions Base</i>. This operation is undoable.
+      </li>
+    </ol>
+    <div class="topmenu">
+      <div class="center-small">
+	<span class="top-menu-item">
+	  <a href="javascript:window.close();">Close this window</a>
+	</span>
+      </div>
+    </div>
+    <br/>
+    <br/>
+    <br/>
+    <br/>
+  </body>
+</html>
+

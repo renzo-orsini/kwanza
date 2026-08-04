@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Overspecified descriptors of “<!-- tmpl_var voc-name -->”</title>
+  </head>
+  <body>
+    <div id="top-banner"><h1 id="top-title">Descriptors with overspecified containment relations</h1></div>
+    <p>
+      The redundant containment specifications are the following:
+    </p>
+    <p>
+    <!-- tmpl_loop allovers -->
+    ‘<!-- tmpl_var v1 -->’ contains ‘<!-- tmpl_var v2 -->’, because already
+    ‘<!-- tmpl_var v3 -->’ contains ‘<!-- tmpl_var v4 -->’
+    <br/>
+    <!-- /tmpl_loop -->
+    </p>
+    <p>
+    <form action="removeover" method="post">
+      <input type="submit" class="task" name="remove"
+	     value="Remove the redundant specifications">
+      &nbsp; &nbsp; &nbsp; &nbsp;
+      <input type="submit" class="task" name="cancel"
+	     value="Go back without removing them">
+    </p>
+  </body>
+</html>

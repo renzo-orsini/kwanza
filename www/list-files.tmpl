@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title><!-- tmpl_if list-all -->Files of Base “<!-- tmpl_var selbas -->”
+      <!-- tmpl_else -->Files of object “<!-- tmpl_var objname -->”<!-- /tmpl_if --></title>
+  </head>
+  <body class="objs">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-bas" id="operate-bas" method="post">
+    </form>
+    <form action="operate-artifacts" id="operate-artifacts" method="post">
+    </form>
+    <div id="top-banner"><h1 id="top-title"> Base ‘<!-- tmpl_var selbas -->’
+	- Object ‘<!-- tmpl_var objname -->’</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<input class="greenbig" type="submit"
+	       form="operate-bas"
+	       value="Descriptions"> 
+	<input class="greenbig" type="submit"
+	       form="operate-artifacts"
+	       value="Object & Files"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button" onclick="window.open('help/visbashelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <!-- tmpl_if list-one -->
+    <!-- tmpl_if nofiles -->
+    <p>
+      The object ‘<!-- tmpl_var objname -->’ of base ‘<!-- tmpl_var selbas -->’ has no files associated with it.
+    </p>
+    <!-- tmpl_else -->
+    <p>
+      The object ‘<!-- tmpl_var objname -->’ of base ‘<!-- tmpl_var selbas -->’ has the following
+      <!-- tmpl_var numfiles -->
+      files associated with it:
+    </p>
+    <p>
+      <!-- tmpl_loop datadesc -->
+      <a href="<!-- tmpl_var path -->"><!-- tmpl_var name --> </a>
+      <!-- /tmpl_loop -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_else -->
+    <p>There are <!-- tmpl_var numfiles --> files:
+    </p>
+    <p>
+      <!-- tmpl_loop datadesc -->
+      <a href="<!-- tmpl_var path -->"><!-- tmpl_var name --></a>
+      <!-- tmpl_if objs -->
+      associated to the following object(s):
+      <!-- tmpl_loop objs -->
+      <a href="/show-artifact?input-data=<!-- tmpl_var oname -->"><!-- tmpl_var oname --></a>
+      <!-- /tmpl_loop -->
+      <!-- tmpl_else -->
+      has no objects associated [<a href="/remove-file?file-name=<!-- tmpl_var name -->">Remove</a>]
+      <!-- /tmpl_if -->
+      <br/>
+      <!-- /tmpl_loop -->
+      <!-- /tmpl_if -->
+    </p>
+  </body>
+</html>

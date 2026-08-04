@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Object “<!-- tmpl_var name -->”</title>
+  </head>
+  <body class="objs">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-bas" id="operate-bas" method="post">
+    </form>
+    <form action="operate-artifacts" id="operate-artifacts" method="post">
+    </form>
+    <div id="top-banner"><h1 id="top-title">Object “<!-- tmpl_var name -->”</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<input class="greenbig" type="submit"
+	       form="operate-bas"
+	       value="Descriptions"> 
+	<input class="greenbig" type="submit"
+	       form="operate-artifacts"
+	       value="Objects & Files"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+      </div>
+    </div>
+    <p>
+      <!-- tmpl_var name --> <br/>
+    <p>
+      <!-- tmpl_var des -->
+    </p>
+    <!-- tmpl_var ref --> <br/>
+    <!-- tmpl_if b-desc --><a href="/op-bas1?visdoc&description=<!-- tmpl_var b-desc -->">Description</a>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if cont-in --><br>contained in <a href="/show-artifact?input-data=<!-- tmpl_var cont-in -->"><!-- tmpl_var cont-in --></a><!-- /tmpl_if -->
+    <!-- tmpl_if all-cont -->
+    <p>
+      Contains:<ul>
+	<!-- tmpl_loop all-cont -->
+	<li> <a href="/show-artifact?input-data=<!-- tmpl_var aname -->"><!-- tmpl_var aname --></a>
+	</li>
+	<!-- /tmpl_loop -->
+      </ul>
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_var rest -->
+    <h2>Operations on the object</h2>
+    <a id="Replace">
+      <h3>Replace the description in natural language of the object</h3>
+      <p>
+	The new description will replace the old one.
+      </p>
+      <form action="replobjdesc" method="post">
+	<input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	New description: <br/>
+	<textarea name="object-description" rows="8" cols="40"></textarea>
+	<br/>
+	<input type="submit" class="task" value="Replace"
+		 onclick="return confirm ('Are you sure? This operation is undoable!')">
+      </form>
+      <br/> <hr class="small"/>
+      <a id="Delete">
+	<h3>Replace the link/code</h3>
+	<form action="replobjcode" method="post">
+	  <p>
+	   Replace the link/code of the current object with a new one.
+	  </p>
+	  <p>
+	    <input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	    New code: <br/>
+	    <input type="text" size="50" name="object-code">
+	    <br/><br/>
+	    <input type="submit" class="task" value="Replace code"
+		 onclick="return confirm ('Are you sure? This operation is undoable!')">
+	</form>
+	<br/> <hr class="small"/>
+	<!-- tmpl_if has-files -->
+	<h3>Disassociate a file</h3>
+	<form action="unconnfile" method="post">
+	    <input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	  <p>Disassociate the file (the file will not be removed, only unconnected
+	    to the current object): </p>
+	  <select name="file-name" id="filename-select">
+	    <!-- tmpl_loop file-names -->
+	    <option value="<!-- tmpl_var file-name -->"><!-- tmpl_var file-name --></option>
+	    <!-- /tmpl_loop -->
+	  </select>
+	  <br/><br/>
+	  <input type="submit" class="task" value="Disassociate file">
+	</form>
+	<br/> <hr class="small"/>
+	<!-- /tmpl_if -->
+	<!-- tmpl_if all-file-names -->
+	<h3>Associate one or more already existing files</h3>
+	<form action="associateexisting" method="post">
+	    <input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	  <p>Select one or more of the following already existing files: </p>
+	  <select name="file-name" multiple id="filename-select">
+	    <!-- tmpl_loop all-file-names -->
+	    <option value="<!-- tmpl_var fn -->"><!-- tmpl_var fn --></option>
+	    <!-- /tmpl_loop -->
+	  </select>
+	  <br/><br/>
+	  <input type="submit" class="task" value="Associate file(s)">
+	</form>
+	<br/> <hr class="small"/>
+	<!-- /tmpl_if -->
+	<h3>Associate one or more new files</h3>
+	<form action="associatenew" method="post" enctype="multipart/form-data">
+	    <input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	  <p>Associate the file(s) (you can choose more then one): </p>
+	  <input type="file" multiple name="file">
+	  <br/><br/>
+	  <input type="submit" class="task" value="Insert and associate the file(s)">
+	</form>
+	<br/> <hr class="small"/>
+	<!-- tmpl_if cont-in -->
+	<h3>Remove from the current container</h3>
+	<form action="removefromcontainer" method="post">
+	    <input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	  <p>Remove this object from the current container object:
+	    <a href="/show-artifact?input-data=<!-- tmpl_var cont-in -->"><!-- tmpl_var cont-in --></a> </p>
+	  <br/>
+	  <input type="submit" class="task" value="Remove from the container"
+		 onclick="return confirm ('Are you sure? This operation is undoable!')">
+	  </p>
+	</form>
+	<br/> <hr class="small"/>
+	<!-- tmpl_else -->
+	<h3>Insert into a container</h3>
+	<form action="addtocontainer" method="post">
+	    <input type="hidden" name="obj-name" value="<!-- tmpl_var name -->">
+	  <p>Add this object as contained in the object:
+	    <br/>
+	  <select name="container-name"  id="container-name">
+	    <!-- tmpl_loop all-object-names -->
+	    <option value="<!-- tmpl_var on -->"><!-- tmpl_var on --></option>
+	    <!-- /tmpl_loop -->
+	  </select>
+	  <br/><br/>
+	  <input type="submit" class="task" value="Connect as contained">
+	</form>
+	<!-- /tmpl_if -->
+	<a id="Delete">
+	  <h3>Delete this object</h3>
+	  <form action="delobj" method="post">
+	    <p>
+	      Remove the object given its identifier. Note: this operation does not
+	      remove any associated file. Only the operation "Clean" in the Objects & Files page
+	      remove
+	      all the files that are no more associated to objects.
+	    </p>
+	    <input type="hidden" name="obj-to-remove" value="<!-- tmpl_var name -->">
+	    <input type="submit" class="task" name="remove"
+		   onclick="return confirm ('Are you sure? This operation is undoable!')"
+		   value="Remove the object">
+	  </form>
+	  <br/> <hr/>
+
+  </body>
+</html>

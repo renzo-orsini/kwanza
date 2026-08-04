@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Description Visualization</title>
+  </head>
+  <body class="base">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <div id="top-banner"><h1 id="top-title"> Base ‘<!-- tmpl_var selbas -->’ - Description ‘<!-- tmpl_var description -->’</h1></div>
+    <div class="topmenu">
+      <div class="center">
+	<!-- tmpl_if pub --> <!-- tmpl_else -->
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<!-- /tmpl_if -->
+	<input class="greenbig" type="submit"
+	       <!-- tmpl_if pub -->
+	      action="action"
+                 onclick="window.history.go(-1); return false;"
+	       <!-- tmpl_else -->form="operate-bas"<!-- /tmpl_if -->
+	       value="Descriptions"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button" onclick="window.open('help/visbashelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <h3>Description “<!-- tmpl_var description -->”</h3>
+    <!-- tmpl_var alltree -->
+    <!-- tmpl_if docdata -->
+    <!-- tmpl_var docdata -->
+    <!-- tmpl_else -->
+    This description has no associated object.
+    <!-- /tmpl_if -->
+    <hr/>
+    <h2>Operations on the description</h2>
+    <a id="Replace">
+      <h3>1. Replace the content of this description</h3>
+      <p>
+	The new description
+	must respect the syntax of descriptions as
+	presented <a href="help/bashelp.html" target="_blank">in this page</a>.
+      </p>
+      <form action="repldesc" method="post">
+	<input type="hidden" name="des-name" value="<!-- tmpl_var description -->">
+	New description: <br/>
+	<textarea name="description" rows="8" cols="40"></textarea>
+	<br/>
+	<input type="submit" class="task" value="Replace">
+      </form>
+      <br/> <hr class="small"/>
+      <a id="Delete">
+	<h3>2. Delete this description</h3>
+	<form action="deldesc" method="post">
+	  <p>
+	    Remove this description. Warning: this operation is undoable!
+	  </p>
+	  <p>
+	    <input type="hidden" name="deldoc" value="<!-- tmpl_var description -->">
+	  </p>
+	  <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->">
+	  <input type="submit" class="task" name="remove"
+		 onclick="return confirm ('Are you sure?')"
+		 value="Remove the description">
+	</form>
+	<br/> <hr/>
+
+	<!-- tmpl_if docdata -->
+	<!-- tmpl_else -->
+	<h3>3. Insert an associated object</h3>
+	  <form action="insobj" method="post" enctype="multipart/form-data">
+		  <p>
+	    Insert an  object associated to this description (identified by the description identifier)
+	  </p>
+         <input type="hidden" name="obj-name" value="<!-- tmpl_var description -->">
+          Object Description (in natural language): <br/>
+	  <textarea name="object-description" rows="8" cols="40"></textarea><br/>
+	  Link or code, if any:  <input type="text" name="obj-link"><br/> 
+	  <p>
+	    Object in which it is contained, if any: <input type="text" name="superobj">
+	  </p>
+	  Add one or more files (images, texts, etc.): 
+	  <input type="file" multiple name="file">
+	  <br/>
+	  <br/>
+	  <input type="submit" class="task" value="Insert">
+	</form>
+       <!-- /tmpl_if -->
+
+     <form action="operate-bas" id="operate-bas" method="post">
+      <!-- <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->"> -->
+    </form>
+    <br/>
+    <br/>
+    <form action="operate-page" id="operate-page" method="post">
+     <!--<input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">-->
+    </form>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Dictionary <!-- tmpl_var selvoc --></title>
+  </head>
+  <body class="dict">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <div id="top-banner" ><h1 id="top-title"> Dictionary ‘<!-- tmpl_var selvoc -->’</h1></div>
+    <div class="topmenu">
+      <div class="center">
+	<!-- tmpl_if pub --> <!-- tmpl_else -->
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home"> 
+	<input class="greenbig" type="submit" form="operate-voc" value="Dictionary"> 
+	<!-- /tmpl_if -->
+	<!-- tmpl_if pub -->
+	<input class="greenbig" type="submit"
+	       action="action"
+               onclick="window.history.go(-1); return false;"
+	       value="Base page"> 
+	<!-- /tmpl_if -->
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button"
+	       <!-- tmpl_if alpha -->onclick="window.open('help/visvocalphahelp.html');"
+	       <!-- tmpl_else -->onclick="window.open('help/visvochelp.html');"
+	       <!-- /tmpl_if -->
+	       value="Help for this page">
+      </div>
+    </div>
+    <p>
+      This Descriptors Dictionary has currently <!-- tmpl_var datadesc -->
+    </p>
+    <!-- tmpl_if alpha -->
+    <h3>Descriptors (in alphabetical order)</h3>
+    <p> Syntax: Descriptor (^ Superdescriptor, if exists) (| Container descriptors,
+      if at least one exists)
+    </p>
+    <p>
+      By clicking on the descriptor, it is shown together with all its relations
+      with the other descriptors.
+      By clicking on the superdescriptor or on a container descriptor, it will be placed on the screen.
+    </p>
+    <ul>
+      <!-- tmpl_loop alldescp -->
+      <li><a id="id<!-- tmpl_var id -->"></a>
+	<a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	(^ <a href="#id<!-- tmpl_var idsup -->">
+	  <!-- tmpl_var vsup --></a> )
+	(| <!-- tmpl_var vcont -->)
+	<!-- /tmpl_loop -->
+    </ul>
+    <!-- tmpl_else -->
+    <h3>Descriptors (in a tree-like structure)</h3>
+    <p>By clicking on a descriptor, it is shown together with all its relations with
+      the other descriptors.
+    </p>
+    <!-- tmpl_var alltree -->
+    <!-- /tmpl_if -->
+    <hr/>
+    <form action="operate-voc" id="operate-voc" method="post">
+      <input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">
+    </form>
+    <form action="operate-page" id="operate-page" method="post">
+      <input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">
+    </form>	
+    <br/>
+    <br/>
+  </body>
+</html>

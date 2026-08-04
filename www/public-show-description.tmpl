@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Description Found</title>
+  </head>
+  <body class="public">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <div id="top-banner"><h1 id="top-title">Description Found</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="manage" value="Home">
+	<input class="greenbig" type="submit"
+	      action="action"
+                 onclick="window.history.go(-1); return false;"
+	       form="manage"
+	       value="Go Back"> 
+      </div>
+    </div>
+    <h3>Description “<!-- tmpl_var description -->”</h3>
+    <!-- tmpl_var alltree -->
+    <!-- tmpl_if docdata -->
+    <!-- tmpl_var docdata -->
+    <!-- tmpl_else -->
+    This description has no associated object.
+    <!-- /tmpl_if -->
+    <hr/>
+    <br/>
+    <br/>
+    <form action="manage" id="manage" method="post">
+     <!--<input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">-->
+    </form>
+  </body>
+</html>

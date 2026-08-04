@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Staging Area</title>
+  </head>
+  <body class="main">
+    <!-- tmpl_if result -->
+    <p class="messaggio">
+      <!-- tmpl_var result -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if error -->
+    <p class="errore">
+      <!-- tmpl_var error -->
+    </p>
+    <!-- /tmpl_if -->
+    <div id="top-banner">
+      <h1 id="top-title"> Staging Area</h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<form action="operate-page" method="post">
+	  <input type="submit" class="greenbig" value="Home">
+	  <input type=button class=greenbig onclick="window.open('help/general.html');" value="General Help">
+	  <input type=button class=greenbig onclick="window.open('help/staginghelp.html');" value="Help for this page">
+	</form>
+      </div>
+    </div>
+    <h2>1. Checking the correctness of a file to load into a Dictionary</h2>
+    <p>
+      This operation checks the syntactic correctness of a file of descriptors, given with the syntax described in
+      <a href="help/general.html" target="_blank">the general help page</a>.
+    </p>
+    <form action="check-voc" method="post" enctype="multipart/form-data">
+      Root descriptor:  <input type="text" required name="root-des">
+      <br/>
+      File to check: <input type="file" name="file">
+      <br/>
+      <input type="submit" class="task" value="Check">
+    </form>
+    <br/>
+     <!-- tmpl_if hasvoc -->
+    <hr/>
+    <h2>2. Checking the correctness of a file to be loaded into a Description Base with a certain Dictionary</h2>
+    <p> This operation checks the syntactic correctness of a file of document descriptions for a certain Base with
+      a specific Dictionary, given with the syntax described in the
+      <a href="help/general.html" target="_blank">General Help Page</a>..
+    </p>
+    <p>
+    <form action="check-bas" method="post" enctype="multipart/form-data">
+      Dictionary:
+      <select name="voc-bas">
+	<!-- TMPL_LOOP vocs -->
+	<option value="<!-- TMPL_VAR vocabulary -->"><!-- TMPL_VAR vocabulary --></option>
+	<!-- /TMPL_LOOP -->
+      </select>
+      <br/>
+      File to check: <input type="file" name="file">
+      <br/>
+      <input type="submit"  class="task" value="Check">
+    </form>
+    <!-- /tmpl_if -->
+   <hr/>
+    <h2>3. Checking the correctness of a file containing a Description Base</h2>
+    <p> This operation checks the syntactic correctness of a file of document descriptions, given with the syntax described in the
+      <a href="help/general.html" target="_blank">General Help Page</a>..
+    </p>
+    <p>
+      At the end of the operation, if the file is correct, a list of all the descriptors found will be given. This can be useful
+      if one prefer to write first the descriptions, and then create the dictionary of the descriptors. 
+    </p>
+    <p>
+      A future version of the software will produce directly the skeleton of a dictionary file.
+    </p>
+    <form action="check-des-bas" method="post" enctype="multipart/form-data">
+      File to check: <input type="file" name="file">
+      <br/>
+      <input type="submit"  class="task" value="Check">
+    </form>
+    <br/>
+    <br/>
+    <hr/>
+    <form action="operate-page" method="post">
+      <input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">
+      <input type="submit" class="task" value="Return to the Main page">
+    </form>
+    <br/>
+    <br/>
+  </body>
+</html>

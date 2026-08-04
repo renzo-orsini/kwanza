@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptions Base Publication</title>
+  </head>
+  <body class="base">
+    <!-- tmpl_if result -->
+    <p class="messaggio">
+      <!-- tmpl_var result -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if error -->
+    <p class="errore">
+      <!-- tmpl_var error -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+     <form action="operate-bas" id="operate-bas" method="post">
+      <!-- <input type="hidden" name="selbas" value="<\!-- tmpl_var selbas -\->"> -->
+    </form>
+    <div id="top-banner">
+      <h1 id="top-title">Descriptions Base ‘<!-- tmpl_var base-name -->’ Publication</h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<input type="submit" form="operate-page" class="greenbig" value="Home">
+	<input class="greenbig" type="submit" form="operate-bas" value="Base"> 
+	<input type="button" class="greenbig" onclick="window.open('help/general.html');" value="General Help">
+	<input type="button" class="greenbig" onclick="window.open('help/mainpage.html');" value="Help for this page">
+      </div>
+    </div>
+    <!-- tmpl_if proj-created -->
+    <h2>The Base is published</h2>
+    <p>
+      The base ‘<!-- tmpl_var base-name -->’ has been published identified by ‘<!-- tmpl_var proj-name -->’.
+      Everybody with the link: <!-- tmpl_var server-link --> will be able to query it.
+      <!-- tmpl_var full-link -->.
+    </p>
+    <p>
+      Use the button below if you want to unpublish it.
+    </p>
+    <p>
+    <form action="unpublish" method="post">
+      <input type="submit" class="task" value="Unpublish the base ‘<!-- tmpl_var base-name -->’">
+    </form>
+    </p>
+    <!-- tmpl_else -->
+    <h2>Publish</h2>
+    <form action="do-publish" method="post">
+      <p>
+	Publish the base with the identifier: <input type="text" required name="identifier">
+      </p>
+      <p>
+	The identifier must be a single lowercase word, unique among all other identifiers of Description Bases,
+	as it will be used in the web address of the created site.
+      </p>
+      <p>
+	<input type="submit" class="task" value="Publish the base ‘<!-- tmpl_var base-name -->’">
+      </p>
+      <p>
+	Everybody with the link will be able to query this Base and see the relative Dictionary.
+      </p>
+    </form>
+    <!-- /tmpl_if -->
+  </body>
+</html>

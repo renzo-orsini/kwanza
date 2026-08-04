@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Files of object “<!-- tmpl_var objname -->”</title>
+  </head>
+  <body class="dict">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+   <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-voc" id="operate-voc" method="post">
+    </form>
+    <form action="operate-artifacts" id="operate-artifacts" method="post">
+    </form>
+    <div id="top-banner"><h1 id="top-title"> Descriptors Found</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<input class="greenbig" type="submit"
+	       form="operate-voc"
+	       value="Dictionary"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button" onclick="window.open('help/visbashelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <p>
+    The result of your search is:
+    <p>
+    <!-- tmpl_loop datadesc -->
+      <a href="/showdes?input-data=<!-- tmpl_var id -->"><!-- tmpl_var name --></a> <br/>
+    <!-- /tmpl_loop -->
+    </p>
+    </p>
+  </body>
+</html>

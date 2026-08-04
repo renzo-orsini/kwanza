@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptions Base Visualization</title>
+  </head>
+  <body class="base">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <div id="top-banner"><h1 id="top-title"> Descriptions Base ‘<!-- tmpl_var selbas -->’</h1></div>
+    <div class="topmenu">
+      <div class="center">
+	<!-- tmpl_if pub --> <!-- tmpl_else -->
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<!-- /tmpl_if -->
+	<input class="greenbig" type="submit"
+	       <!-- tmpl_if pub -->
+	      action="action"
+                 onclick="window.history.go(-1); return false;"
+	       <!-- tmpl_else -->form="operate-bas"<!-- /tmpl_if -->
+	       value="Descriptions"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button" onclick="window.open('help/visbashelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <!-- tmpl_if datadesc -->
+    <p>
+      The base ‘<!-- tmpl_var selbas -->’ has currently <!-- tmpl_var datadesc -->
+    </p>
+    <h3>Descriptions in tree-like format</h3>
+    <!-- tmpl_else -->
+    <p>
+      <!-- tmpl_var numdesc --> descriptions found.
+    </p>
+    <h3>Description “<!-- tmpl_var description -->”</h3>
+    <!-- /tmpl_if -->
+    <!-- tmpl_var alltree -->
+    <!-- tmpl_var docdata -->
+    <hr/>
+     <form action="operate-bas" id="operate-bas" method="post">
+      <!-- <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->"> -->
+    </form>
+    <br/>
+    <br/>
+    <form action="operate-page" id="operate-page" method="post">
+     <!--<input type="hidden" name="selvoc" value="<!-- tmpl_var selvoc -->">-->
+    </form>
+  </body>
+</html>

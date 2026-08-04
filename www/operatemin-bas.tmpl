@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptions Base</title>
+  </head>
+  <body>
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-voc" id="operate-voc" method="post">
+    </form>
+    <div id="top-banner">
+      <h1 id="top-tile">
+	Descriptions Base ‘<!-- tmpl_var selbas -->’
+      </h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<input type="button" class="greenbig"
+	       onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input type="button" class="greenbig"
+	       onclick="window.open('help/basminhelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <p>
+      This
+      <!-- tmpl_if simple -->Simple <!-- tmpl_var documents -->
+      <!-- /tmpl_if -->
+      <!-- tmpl_if linked -->Linked <!-- tmpl_var documents -->
+      <!-- /tmpl_if -->
+      <!-- tmpl_if embedded -->Embedded <!-- tmpl_var documents -->
+      <!-- /tmpl_if -->
+      Base is built using the descriptors taken from the
+      Dictionary ‘<!-- tmpl_var voc -->’,
+      has currently <!-- tmpl_var datadesc -->
+    </p>
+    <!-- tmpl_if description -->
+    <p><!-- tmpl_var description --></p>
+    <!-- /tmpl_if -->
+    <h2>Search</h2>
+    <p>
+      Here you can perform either a simple search or an advanced search.
+    </p>
+    <p>
+      With simple search you can specify one or more comma separated
+      descriptors, and how many descriptors
+      must be present in a document to be retrieved. Any document with a
+      description containing at least the specified descriptors will
+      be retrieved and shown together with its description. 
+    </p>
+    <p>
+      Note that, with this kind of search, given a descriptor
+      that has specialized descriptors, the system will retrieve
+      not only the documents containing it, but also its subdescriptors.
+    </p>
+    <p>
+      With advanced search, you can define a partial strutture that must
+      match (in the specified parts), the structure of
+      the description of one or more document. The matching documents will
+      be retrieved together with their descriptions.
+    </p>
+    <form action="simple-search" method="post">
+      <h4>Simple search</h4>
+      <p>
+	<input type="search" placeholder="Enter descriptors here, separated by comma"
+	       name="input-data" minlength="3" size="60" required>
+	<input type="hidden" name="pub" value="<!-- tmpl_var selbas -->">
+      </p>
+      <p>
+	<fieldset>
+	  <input type="radio" name="mod" id="one" checked value="one">
+	  <label for="one">The document must contain at least
+	    <input type="text" inputmode="numeric" required
+		   name="numd" pattern="\d*" value="1" size="5"/>
+	    descriptors.
+	  </label>
+	  <br/>
+	  <input type="radio" name="mod" id="all" value="all">
+	  <label for="all">The document must contain all the descriptors. </label>
+	</fieldset>
+      </p>
+      <p>
+	<input type="submit" class="task" name="rsimpl" value="Search">
+      </p>
+    </form>
+    <form action="advanced-search" method="post">
+      <h4>Advanced search</h4>
+      <p>
+	<textarea rows="10" cols="60" name="search-input" required>
+	</textarea>
+	<input type="hidden" name="pub" value="<!-- tmpl_var selbas -->">
+      </p>
+      <p>
+	<input type="submit" class="task" name="r-a" value="Search">
+      </p>
+    </form>
+    <br/>
+    <hr/>
+    <h2>Full Data visualization</h2>
+    <form action="op-baspublic" method="post">
+      <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->">
+      <h3>Base visualization</h3>
+      <p>
+	It is possible to visualize all the descriptions present in the Base.
+      </p>
+      <input type="submit" name="visbase" class="task"
+	     value="Visualize the entire Descriptions Base">
+      <br/>
+     <br/>
+     <hr class="small"/>
+      <h3>Dictionary visualization</h3>
+      <p>
+	It is possible to visualize all the descriptors of the dictionary.
+      </p>
+      <input type="submit" name="visdict" class="task"
+	     value="Visualize the entire Descriptions Base">
+      </form>
+    <br/>
+    <br/>
+    <br/>
+  </body>
+</html>

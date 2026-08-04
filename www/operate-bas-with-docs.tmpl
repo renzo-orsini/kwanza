@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"
+    />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptions Base</title>
+  </head>
+  <body class="base">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if --> <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-voc" id="operate-voc" method="post">
+    </form>
+    <div id="top-banner">
+      <h1 id="top-tile">
+	<!-- tmpl_if simple -->Simple <!-- tmpl_var documents -->
+	<!-- /tmpl_if --> <!-- tmpl_if linked -->Linked <!-- tmpl_var
+	documents --> <!-- /tmpl_if --> <!-- tmpl_if embedded
+	-->Embedded <!-- tmpl_var documents --> <!-- /tmpl_if -->
+	Descriptions Base ‘<!-- tmpl_var selbas -->’
+      </h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<input type="submit" form="operate-page" class="greenbig" value="Main Page">
+	<input type="submit" form="operate-voc" class="greenbig"
+	       value="Dictionary Page">
+	<input type="button" class="greenbig" onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input type="button" class="greenbig" onclick="window.open('help/bashelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <br/>
+    Functions: <a href="#Search">Search</a>, <a href="#LoadFile">Load file</a>, <a href="#Insert">Insert</a>,
+    <a href="#Replace">Replace</a>, <a href="#Delete">Delete</a>, <a href="#Visualize">Visualize</a>,
+    <a href="#Operations">Other Operations</a>, <a href="#Publish">Publish</a>
+    <br/>
+    <p>
+      This Base, with Dictionary ‘<!-- tmpl_var voc -->’, has
+      currently <!-- tmpl_var datadesc -->
+    </p>
+    <!-- tmpl_if description -->
+    <a id="Search">
+    <p><!-- tmpl_var description --></p> <!-- /tmpl_if -->
+    <h2>Search</h2>
+    <p>
+      Here you can perform either a simple search or an advanced
+      search.
+    </p>
+    <p>
+      With simple search you can specify one or more comma separated
+      descriptors, and how many descriptors must be present in a
+      document to be retrieved. Any document with a description
+      containing at least the specified descriptors will be retrieved
+      and shown together with its description.
+    </p>
+    <p>
+      Note that, with this kind of search, given a descriptor that has
+      specialized descriptors, the system will retrieve not only the
+      documents containing it, but also its subdescriptors.
+    </p>
+    <p>
+      With advanced search, you can define a partial strutture that
+      must match (in the specified parts), the structure of the
+      description of one or more document. The matching documents will
+      be retrieved together with their descriptions.
+    </p>
+    <form action="simple-search" method="post">
+      <h4>Simple search</h4>
+      <p>
+	<input type="search" placeholder="Enter descriptors here, separated by comma"
+	       name="input-data" minlength="3" size="60" required>
+      </p>
+      <p>
+	<fieldset>
+	  <input type="radio" name="mod" id="one" checked value="one">
+	  <label for="one">The description must contain at least
+	    <input type="text" inputmode="numeric" required
+	    name="numd" pattern="\d*" value="1" size="5"/>
+	    descriptors.
+	  </label>
+	  <br/>
+	  <input type="radio" name="mod" id="all" value="all">
+	  <label for="all">The description must contain all the
+	  descriptors. </label>
+	</fieldset>
+      </p>
+      <p>
+	<input type="submit" class="task" name="rsimpl" value="Search">
+      </p>
+    </form>
+    <form action="advanced-search" method="post">
+      <h4>Advanced search</h4>
+      <p>
+	<textarea rows="10" cols="60" name="search-input" required>
+	</textarea>
+      </p>
+      <p>
+	<input type="submit" class="task" name="r-a" value="Search">
+      </p>
+    </form>
+    <br/> <hr/>
+    <a id="LoadFile">
+    <h2>Descriptions</h2>
+    <p>
+      You can insert an entire file with a series of descriptions.
+    </p>
+    <h3>1. Load a text file of descriptions</h3> You can insert a file
+    containing the descriptions for a set of documents with the syntax
+    described <a href="help/general.html" target="_blank">in the
+    general help page</a>.
+    <form action="uploadfilebas" method="post" enctype="multipart/form-data">
+      <p>
+	Select the file to load: <input type="file" name="file">
+      </p>
+      <p>
+	<input type="submit" class="task" value="Load">
+      </p>
+    </form>
+    <hr class="small"/>
+    <a id="Insert">
+    <h3>2. Add a new single description</h3>
+    <p>
+      The description must respect the syntax of descriptions as
+      presented <a href="help/bashelp.html" target="_blank">in this page</a>.
+    </p>
+    <form action="insdesc" method="post">
+      Description identifier: <input type="text" required
+      name="des-name"> (unique).  <br/> Description: <br/>
+      <textarea name="description" rows="8" cols="40"></textarea>
+      <br/>
+      <input type="submit" class="task" value="Insert">
+    </form>
+    <hr class="small"/>
+    <a id="Replace">
+    <h3>3. Replace a description given its identifier</h3>
+    <p>
+      In this case the description must be alreay present. It will be
+      replaced by the new description provided.  The new description
+      must respect the syntax of descriptions as
+      presented <a href="help/bashelp.html" target="_blank">in this page</a>.
+    </p>
+    <form action="repldesc" method="post">
+      Identifier: <input type="text" required name="documento"> <br/>
+      New description: <br/>
+      <textarea name="description" rows="8" cols="40"></textarea>
+      <br/>
+      <input type="submit" class="task" value="Replace">
+    </form>
+    <br/> <hr class="small"/>
+    <a id="Delete">
+    <h3>4. Delete a description given its identifier</h3>
+    <form action="deldesc" method="post">
+      <p>
+	Remove the description given its identifier.
+      </p>
+      <p>
+	Important note: if there are documents or links associated to
+	this description, they will be removed permanently from the
+	system.
+      </p>
+      <p>
+	Description identifier: <input type="text" required
+	name="deldoc">
+      </p>
+      <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->">
+      <input type="submit" class="task" name="remove"
+	     onclick="return confirm ('Are you sure?')"
+	     value="Remove the description">
+    </form>
+    <br/> <hr/>
+      <h2>Documents</h2>
+      <p>
+	Insert a file containing a single document, or a zipped file
+	with multiple documents. The name of the single files will be
+	used to connect them to documents.  Moreover, note that for
+	zipped files, the files containing the documents of interest
+	should have been compressed without any enclosing directory.
+	This constraint can be relaxed in the future.
+      </p>
+       <form action="uploadfiledoc" method="post" enctype="multipart/form-data">
+	<p>
+	  Select the file to load: <input type="file" name="file">
+	</p>
+	<p>
+	  <input type="submit" class="task" value="Load">
+	   <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->">
+	</p>
+      </form>
+      <br/> <hr/>
+      <h2>Connection of Descriptions to Documents and Links</h2>
+      <p>
+	Insert a file containing the specification of the structure of
+	documents or links and their connection with the description,
+	with the syntax (to be) described in
+	the <a href="help/general.html" target="_blank">General Help
+	Page</a>.
+      </p>
+       <form action="uploadfilecon" method="post" enctype="multipart/form-data">
+	<p>
+	  Select the file to load: <input type="file" name="file">
+	</p>
+	<p>
+	  <input type="submit" class="task" value="Load">
+	   <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->">
+	</p>
+      </form>
+       <br/> <hr/>
+       <a id="Visualize">
+    <form action="op-bas1" method="post">
+      <input type="hidden" name="selbas" value="<!-- tmpl_var selbas -->">
+      <h2>Data visualization</h2>
+      <p>
+	It is possible to visualize either the description given a
+	specific identifier or all descriptions present in the Base.
+      </p>
+      <input type="submit" name="visdoc" class="task"
+	     value="Visualize the description of the document with identifier:">
+      <input type="text" name="document">
+      <br/>
+      <input type="submit" name="vistree" class="task"
+	     value="Visualize the entire Descriptions Base">
+      <br/> <hr/>
+      <a id="Operations">
+      <h2>Global operations</h2>
+      <p>
+	These operations work on the Description Base together with
+	all its elements.
+      </p>
+      <input type="submit" name="rename" class="task"
+	     value="Rename the description base with the new name:">
+      <input type="text" name="newname">
+      <br/>
+      <input type="submit" name="dwl-bas" class="task"
+	     value="Download the description base in csv format">
+      <br/>
+      <input type="submit" class="task" name="deldesc"
+	     onclick="return confirm ('Are you sure? All the documents
+	     and links present will be removed as well!')"
+	     value="Remove all the elements from the Descriptions
+	     Base"> Important note: this operation cannot be undone!
+	     <br/>
+      <input type="submit" class="task" name="delete"
+	     onclick="return confirm ('Are you sure? All the documents
+	     and links present will be removed as well!')"
+	     value="Remove the whole Description Base"> Important
+	     note: this operation cannot be undone!  <br/>
+    </form>
+    <hr/>
+    <a id="Publish">
+    <h2>Publish/Unpublish</h2>
+    <p>
+      The following operation allows to publish and unpublish this
+      Descriptions Base. This is an experimental feature that allows not registered
+      user to examine and query the Descriptions Base.
+    </p>
+    <form action="publish" method="post">
+      <input type="hidden" value="<!-- tmpl_var selbas -->" name="base-name">
+      <input type="submit" class="task" value="Publish / Unpublish the Base">
+    </form>
+    <br/> <br/> <br/>
+  </body>
+</html>

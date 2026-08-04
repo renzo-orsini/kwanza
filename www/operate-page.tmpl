@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Kwanza System</title>
+  </head>
+  <body class="main">
+    <!-- tmpl_if result -->
+    <p class="messaggio">
+      <!-- tmpl_var result -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if error -->
+    <p class="errore">
+      <!-- tmpl_var error -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="do-users" method="post">
+      <div id="top-banner">
+	<h1 id="top-title"> Kwanza - Main Page</h1>
+      </div>
+      <div class=topmenu>
+	<div class=center>
+	  <input type="button" class="greenbig" onclick="window.open('help/general.html');" value="General Help">
+	  <input type="button" class="greenbig" onclick="window.open('help/mainpage.html');" value="Help for this page">
+ 	  <input type="submit" class="greenbig" value="User">
+	</div>
+      </div>
+    </form>
+    <p>Users currently working within the system: <!-- tmpl_loop na -->
+      <!-- tmpl_var user --> (<!-- tmpl_var time --> m)  
+      <!-- /tmpl_loop -->
+    </p>
+    Functions: <a href=#ListDictionaries>List Dictionaries</a>,
+    <a href=#CreateDictionary>Create Dictionary</a>, <a href=#ListDescriptionsBases>List Bases</a>,
+    <a href=#CreateDescriptionsBase>Create Base</a>, <a href=#Staging>Staging Area</a>
+    <br/>
+    <p>
+      Currently <!-- TMPL_VAR datavoc -->
+      <!-- TMPL_IF hasvoc -->
+      and <!-- TMPL_VAR databas -->.
+      <!-- /TMPL_IF -->
+    </p>
+
+   
+    <a id="ListDictionaries">
+      <h2>1. Descriptors Dictionaries</h2>
+      <!-- TMPL_IF hasvoc -->
+      <p>This is the list of the Descriptors Dictionaries currently availables:</p>
+      <form action="operate-voc" method="post">
+	<select name="selvoc" size="4">
+	  <!-- TMPL_LOOP vocs -->
+	  <option value="<!-- TMPL_VAR vocabulary -->"
+		  <!-- TMPL_IF selected --> selected <!-- /TMPL_IF -->>
+	    <!-- TMPL_VAR vocabulary -->, with <!-- TMPL_VAR count --> descriptors
+	  </option>
+	  <!-- /TMPL_LOOP -->
+	</select>
+	<p>
+	  Select a dictionary, then click the button below to work on it.
+	</p>
+	<p>
+	  <input type="submit" class="task" name="opera-voc" value="Work on the selected Dictionary">
+	</p>
+      </form>
+       <hr class="small"/>
+       <!-- /TMPL_IF -->
+      <a id="CreateDictionary">
+      <h3>Create a new Dictionary</h3>
+      <p>
+	Create a new Description Dictionary.
+      </p>
+	<p>
+	  To create a new Dictionary, you must give it a name, different from all the others
+	  name of Dictionaries,
+	  and the name of the root descriptor (for instance “document”). This descriptor
+	  will be created
+	  and automatically inserted into the Dictionary.
+	</p>
+	<p>
+	  <form action="create-voc" method="post">
+	    Name of the Dictionary:  <input type="text" required name="name-voc">
+	    <br/>
+	    Root Descriptor: <input type="text" required name="root-voc">
+	    <br/>
+	    <br/>
+	    <input type="submit" class="task" value="Create a new Descriptions Dictionary">
+	  </form>
+	</p>
+	<!-- TMPL_IF hasvoc -->
+	<hr/>
+	<a id="ListDescriptionsBases">
+	  <h2>2. Descriptions Bases</h2>
+	  <!-- TMPL_IF hasbas -->
+	  <p>This is the list of the Description Bases currently availables:</p>
+	  <form action="operate-bas" metod="post">
+	    <p>
+	      <select name="selbas" size="4">
+		<!-- TMPL_LOOP bass -->
+		<option value="<!-- TMPL_VAR base -->"<!-- TMPL_IF selected --> selected <!-- /TMPL_IF -->>
+		  <!-- TMPL_VAR base -->, with Dictionary <!-- TMPL_VAR voc -->,
+		  and <!-- TMPL_VAR count --> descriptions
+		</option>
+		<!-- /TMPL_LOOP -->
+	      </select>
+	    </p>
+	    <p>
+	      Select a base, then click the button below to work on it.
+	    </p>
+	    <p>
+	      <input type="submit" class="task"  name="opera-bas" value="Work on the selected Description Base">
+	    </p>
+	  </form>
+	  <hr class="small"/>
+	  <!-- /TMPL_IF -->
+	  <a id="CreateDescriptionsBase">
+	    <h3>Create a new Descriptions Base</h3>
+	    <p>
+	      Here you can create a new Descriptions Base.
+	    </p>
+	    <p>
+	      You must provide the Base name and the dictionary holding all the descriptors used in the Base.
+	    </p>
+	    <p>
+	      In addition to these two essential information, you can provide a brief description of the base.
+	    </p>
+	    <form action="create-bas" method="post">
+	      <p>
+		Name of the Base: <input type="text" required name="name-bas">
+		<br/>
+		This must be different from all the other Base names present in the system.
+	      </p>
+	      <p>
+		Dictionary to be used for the Base:
+		<select name="voc-bas">
+		  <!-- TMPL_LOOP vocs -->
+		  <option value="<!-- TMPL_VAR vocabulary -->"><!-- TMPL_VAR vocabulary --></option>
+		  <!-- /TMPL_LOOP -->
+		</select>
+	      </p>
+	      <p>
+		Optional brief description of the base:
+		<br/>
+		<textarea name="project-description" rows="6" cols="60"></textarea>
+	      </p>
+	      <!-- <p> -->
+	      <!-- 	For Bases with linked documents with a single or prevalent source, optional common prefix of the references -->
+	      <!-- 	(the fixed part of the address): -->
+	      <!-- 	<br/><input type="text" name="prefix"> -->
+	      <!-- </p> -->
+	      <p>
+		<input type="submit" class="task" name="create-simple" value="Create a Descriptions Base">
+	      </p>
+	    </form>
+	    <!-- /tmpl_if -->
+	    <hr/>
+	    <a id="Staging">
+	    <!-- TMPL_IF hasvoc -->
+	    <h2>3. Staging area</h2>
+	    <!-- tmpl_else -->
+	    <h2>2. Staging area</h2>
+	    <!-- /TMPL_IF -->
+	      <p>
+		Inside this area you can prepare and check files describing Dictionaries and Bases before loading them.
+	      </p>
+	      <form action="do-area" method="post">
+		<input type="submit" class="task" name="do-area" value="Go to the staging area">
+	      </form>
+	      <br/>
+	      <!--
+	      <hr/>
+	      <a target="_blank" href="log.html">Application history</a>
+	      <br/>
+	      -->
+  </body>
+</html>

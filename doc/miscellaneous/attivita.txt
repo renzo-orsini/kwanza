@@ -1,0 +1,4 @@
+cancellare un descrittore se non ci sono ancora basi create.
+* Conoscere le basi che dipendendono da un dizionario.
+
++ usare abbreviazioni per descrittori nella ricerca delle basi

@@ -1,0 +1,16 @@
+Interrogativi per il futuro
+===========================
+
+Ipotesi:
+
+1. associazione molti a molti descrizioni documenti
+
+2. un documento può essere diviso in parti, associazioni molti a molti descrizioni parti
+(versione attuale del database, non alllineato con il programma)
+
+3. un manufatto può avere più documenti digitali (e un documento digitale può descrivere più manufatti)
+   un documento digitale può essere diviso in più parti. Questo può essere visto come un manufatto che
+   può avere diverse parti o componenti: fronte, retro, lato destro o sinistro, ecc.)
+   Una descrizione può essere a uno o più parti di documenti diversi, una parte può avere più descrizioni
+   In questo caso serve una strategia per indicare le parti di un documento, a seconda del tipo di
+   documento (ad esempio area di un'immagine, parte di un testo xml o txt, ecc.).

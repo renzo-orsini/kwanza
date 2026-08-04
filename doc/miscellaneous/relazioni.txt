@@ -1,0 +1,53 @@
+scena
+  [ persona
+
+scena di caccia
+  [ cacciatore
+
+scena < scena di caccia
+
+persona < cacciatore
+
+scena [ cacciatore
+
+scena di caccia [ persona
+
+==========
+
+Regole:
+1. Ogni descrittore deve essere contenuto nel proprio contesto, non può essere
+"fuori" contesto
+
+2. Se un descrittore è contenuto in un certo contesto, allora può essere
+contenuto anche in tutti i suoi sottocontesti
+
+3. 
+
+cont
+c1 contains c2       c1 ] c2
+
+sub
+s1 is-super-of s2       s1 > s2
+
+rec-cont
+if c1 [ c2 and c2 [ c3 then c1 [ c3
+
+rec-sub
+if s1 > s2 and s2 > s3 then s1 > s3
+
+combining
+if c1 ] c2 and s1 > c1 then s1 ] c2
+if scena di caccia ] cacciatore and scena > scena di caccia
+   then  scena ] cacciatore   (???) (no!)
+
+if c1 ] c2 and c1 > s2 then s2 ] c2
+if scena ] persona and scena > scena di caccia
+   then  scena di caccia ] persona
+
+if s1 > s2 and s2 ] c2 then s1 ] c2
+if scena > scena di caccia and scena di caccia ] cacciatore
+   then scena ] cacciatore
+(covarianza e controvarianza)
+
+{b c d} < a
+[x y z] IN a    =>    [x y z] in [b, c, d]

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="../mystyle.css">
+    <title>Help for the main page</title>
+  </head>
+  <body>
+    <div id="top-banner">
+      <h1 id="top-title">Help for the main page</h1>
+    </div>
+    <h3>Index</h3>
+    <pre>
+<a href="#1">1. Sections of the page</a>
+<a href="#2">2. Descriptors Dictionary</a>
+    <a href="#21">2.1 Operations</a>
+    <a href="#22">2.2 Creation</a>
+<a href="#3">3. Descriptions Bases</a>
+    <a href="#31">3.1 Operations</a>
+    <a href="#32">3.2 Creation</a>
+<a href="#4">4. Staging Area</a>
+    </pre>
+    <h2 id="1">1. Sections of the page</h2>
+    <p>
+    This page is divided into three sections: one to manage <i>Descriptors Dictionaries</i>, one
+    for <i>Descriptors Bases</i>, and one for a staging area, useful to test input files to
+    load <i>Descriptors</i> or <i>Descriptions</i>.
+    </p>
+    <p>
+      Note that usually one has a unique <i>Dictionary</i> with a unique
+      <i>Base</i> on which to operate.
+      This version of the application, however, allows the development of many
+      <i>Dictionaries</i>
+      and <i>Bases</i> in order to simplify the testing of both the system and the
+      underlying model.
+    </p>
+    <h2 id="2">2. Descriptors Dictionaries</h2>
+    <h3 id="21">2.1 Operations</h3>
+    <p>
+      The first part of the dictionary section shows the list of the
+      <i>Descriptors Dictionaries</i> currently present in the system, if any (otherwise
+      this part is missing).
+      From this (scrollable) list, one can choose a <i>Dictionary</i> to operate on it by
+      clicking the below “Work on the selected Dictionary” button.
+      A new page will be opened where all the operations on the <i>Dictionary</i> are
+      available.
+    </p>
+    <h3 id="22">2.2 Creation of a new Descriptors Dictionary</h3>
+    <p>
+      The second part of this section allows the user to create a new <i>Dictionary</i>.
+      Before pressing the create button, one should give it a name (different
+      from all the others <i>Dictionary</i> names),
+      as well as the name of the <i>Root Descriptor</i> of the <i>Dictionary</i>.
+      By pressing the “Create a new Descriptions Dictionary” button, the
+      new <i>Dictionary</i> will be created with a unique <i>Descriptor</i>, the
+      <i>Root Descriptor</i>.
+      The current page will be redisplayed with a message on the top if an error occurs
+      during this operation.
+      Otherwise, the new <i>Dictionary</i> will become the currently selected <i>Dictionary</i>,
+      and its page will be displayed so that one can operate immediately on it.
+    </p>
+    <p>
+      Note that the <i>Root Descriptor</i> <em>must</em> be present at least once when
+      loading new <i>Descriptors</i>, in order to form a complete tree structure (see
+      the details in the <a href=general.html>General Help Page</a>).
+    </p>
+    <h2 id="3">3. Descriptions Bases</h2>
+    <h3 id="31">3.1 Operations</h3>
+    <p>
+      The first parts shows the list of the <i>Descriptions Bases</i>, if any (otherwise
+      this part is missing).
+      From this (scrollable) list, one can choose a <i>Base</i> to operate on it by
+      clicking the below  “Work on the selected Description Base” button.
+      A new page will be opened where all the operations on the <i>Base</i> are
+      available.
+    </p>
+    <h3 id="32">3.2 Creation of a new Descriptions Base</h3>
+    <p>
+      The second part of the <i>Descriptions Bases</i> section allows the user to create a new <i>Base</i> of the
+      three different kinds.
+    </p>
+    <p>
+      In this section one must give the name of <i>Base</i>, and the only important aspect of this name is that it
+      <em>must</em> be different from all the other names of Base, and then choose the <i>Dictionary</i>
+      that describe the structures of all the <i>Descriptors</i> used in the <i>Base</i> that will be built.
+    </p>
+    <p>
+      A part from these two fields that <em>must</em> be given before creating the Base, one
+      can optionally give a brief description of the <i>Base</i> that will be shown whan
+      page to operate on it is presented.
+    </p>
+    <p>
+      Finally, there are a button to create the <i>Descriptions Base</i>.
+      If the creation fails for some reason, this page is redisplayed with the error message to the top,
+      otherwise the page of the newly create <i>Base</i> is shown to start working on it.
+    </p>
+    <h2 id="4">4. Staging Area</h2>
+    <p>
+      This section contains a button that, once activate,
+      will show a page that allows the user to check
+      the correctness
+      of files containing either <i>Dictionaries</i> or <i>Description Bases</i> or part of them.
+      See the help on that page to use the functionalities of this area.
+    </p>
+    <br/>
+    <div class="topmenu">
+      <div class="center-small">
+	<span class="top-menu-item">
+	  <a href="javascript:window.close();">Close this window</a>
+	</span>
+      </div>
+    </div>
+    <br/>
+    <br/>
+    <br/>
+    <br/>
+  </body>
+</html>
+

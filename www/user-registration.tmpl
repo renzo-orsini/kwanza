@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>New User Registration Page</title>
+  </head>
+  <body class="user">
+    <!-- tmpl_if error -->
+    <p class="errore">
+      <!-- tmpl_var error -->
+    </p>
+    <!-- tmpl_else -->
+    <!-- tmpl_if result -->
+    <p class="errore">
+      <!-- tmpl_var result -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="do-registrate" method="post">
+      <div id="top-banner">
+	<h1 id="top-title"> User Registration</h1>
+      </div>
+      <h2>Input password</h2>
+      <input type="hidden" name="user-id" value="<!-- tmpl_var user-id -->">
+      <input type="hidden" name="code" value="<!-- tmpl_var code -->">
+      <p>
+	Login: <input type="text" name="user-name" disabled value="<!-- tmpl_var addr -->">
+      </p>
+      <p>
+	Type the password you have chosen: <input type="password" required name="pwd1">
+      </p>
+      <p>
+	Retype the password: <input type="password" required name="pwd2">
+      </p>
+      <p>
+	<input type="submit" class="task" value="Confirm password">
+      </p>
+    </form>
+    <!-- /tmpl_if -->
+
+  </body>
+</html>

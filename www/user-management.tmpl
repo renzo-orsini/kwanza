@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>User Management Page</title>
+  </head>
+  <body class="user">
+    <!-- tmpl_if result -->
+    <p class="messaggio">
+      <!-- tmpl_var result -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if error -->
+    <p class="errore">
+      <!-- tmpl_var error -->
+    </p>
+    <!-- /tmpl_if -->
+    <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <div id="top-banner">
+      <h1 id="top-title"> User Management</h1>
+    </div>
+    <div class=topmenu>
+      <div class=center>
+	<input type="submit" form="operate-page" class="greenbig" value="Home">
+	<input type="button" class="greenbig" onclick="window.open('help/general.html');" value="General Help">
+	<input type="button" class="greenbig" onclick="window.open('help/mainpage.html');" value="Help for this page">
+      </div>
+    </div>
+    <h2>1. Change password</h2>
+    <p>
+      Here you can change your current password.
+    </p>
+    <form action="chpassw" method="post">
+      <p>
+	Input the new password: <input type="password" required name="pwd1">
+      </p>
+      <p>
+	Retype the new password: <input type="password" required name="pwd2">
+      </p>
+      <p>
+	<input type="submit" class="task" value="Change the password">
+      </p>
+    </form>
+    <hr/>
+    <h2>2. Logout</h2>
+    <p>
+      Logout if some other person uses the system from this computer.
+    </p>
+    <form action="logout" method="post">
+      <input type="submit" class="task" value="Logout from the system">
+    </form>
+    <!-- TMPL_IF administration -->
+    <hr/>
+    <h2>3. User management</h2>
+    <p>
+      Since you are an administrator of the site,
+      you can manage users. Regular users do not see this section.
+    </p>
+    <h3>3.1. Current users</h3>
+    <p>This is the list of the users of the system:</p>
+    <form action="operate-user" method="post">
+      <p>
+	<select name="selus" size="4">
+	  <!-- TMPL_LOOP users -->
+	  <option value="<!-- TMPL_VAR id -->"><!-- tmpl_var description --></option>
+	  <!-- /TMPL_LOOP -->
+	</select>
+      </p>
+      <p>
+	With the user selected, perform the following operations (possible only if the user selected is a regular user!):
+      </p>
+      <p>
+	<input type="hidden" name="administrator" value="<!-- tmpl_var administrator -->">
+	<input type="submit" name="delete" class="task" value="Remove the user">
+	<input type="submit" name="promote" class="task" value="Promote to administrator">
+	<!-- <input type="submit" name="demote" class="task" value="Decrease the level of the user"> -->
+      </p>
+    </form>   
+    <hr class="small"/>
+    <h3>3.2. Create a new regular user</h3>
+    <form action="create-user" method="post">
+      <p>
+	The user invited could create new Descriptors Dictionaries and Description Bases, and operate on them.
+      </p>
+      <p>Address of the new user: <input type="email" required name="email" placeholder="user@example.com"></p>
+      <p>
+	The button below sends an invitation to the specified address. The user must accept it before starting operating
+	on the site.
+      </p>
+      <p>
+	<input type="submit" name="invite" class="task" value="Invite as new regular user">
+      </p>
+    </form>
+    <hr class="small"/>
+    <h3>3.3. Create a new administrator</h3>
+    <p>
+      Invite the new user to become an administrator of the site. Beware: with great power comes great responsibility!
+      The new user could do everything on this site, including removal of Descriptors Dictionaries and Descriptions Bases
+      created by any other user.
+    </p>
+    <form action="create-admin" method="post">
+      <p>Address of the new user: <input type="email" required name="email-admin" placeholder="user@example.com"></p>
+      <p>
+	The button below sends an invitation to the specified address. The user must accept it before starting operating
+	on the site.
+      </p>
+      <p>
+	<input type="submit" name="invite-admin" class="task" value="Invite as new administrator">
+      </p>
+    </form>    
+    <!-- /tmpl_if -->
+
+  </body>
+</html>

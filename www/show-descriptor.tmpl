@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+   <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Descriptor “<!-- tmpl_var val -->”</title>
+  </head>
+  <body class="dict">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+   <form action="operate-page" id="operate-page" method="post">
+    </form>
+    <form action="operate-voc" id="operate-voc" method="post">
+    </form>
+    <form action="operate-artifacts" id="operate-artifacts" method="post">
+    </form>
+    <div id="top-banner"><h1 id="top-title">Descriptor “<!-- tmpl_var val -->”</h1></div>
+    <div class="topmenu">
+      <div class="center">
+ 	<input class="greenbig" type="submit" form="operate-page" value="Home">
+	<input class="greenbig" type="submit"
+	       form="operate-voc"
+	       value="Dictionary"> 
+	<input class="greenbig" type="button"  onclick="window.open('help/general.html');"
+	       value="General Help">
+	<input class="greenbig" type="button" onclick="window.open('help/visbashelp.html');"
+	       value="Help for this page">
+      </div>
+    </div>
+    <p>
+      The descriptor “<!-- tmpl_var val -->” has: <br>
+      <ul>
+	<li>
+	 Chain of superdescriptors:
+	    <!-- tmpl_loop supers -->
+	  &nbsp; <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a> &nbsp; 
+	  <!-- /tmpl_loop -->
+	</li>
+	<li>
+	  Direct Subdescriptors:
+	  <!-- tmpl_if direct-subs --> (<!-- tmpl_var no-direct-subs -->)
+	  <ul>
+	    <!-- tmpl_loop direct-subs -->
+	    <li>
+	      <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	    </li>
+	    <!-- /tmpl_loop -->
+	  </ul>
+	  <!-- /tmpl_if -->
+	</li>
+	<li>
+	  Indirect Subdescriptors:
+	  <!-- tmpl_if indirect-subs --> (<!-- tmpl_var no-indirect-subs -->)
+	  <ul>
+	    <!-- tmpl_loop indirect-subs -->
+	    <li>
+	      <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	    </li>
+	    <!-- /tmpl_loop -->
+	  </ul>
+	  <!-- /tmpl_if -->
+	</li>
+	<li>
+	  It is contained directly in:
+	  <!-- tmpl_if direct-conts --> (<!-- tmpl_var no-direct-conts -->)
+	  <ul>
+	    <!-- tmpl_loop direct-conts -->
+	    <li>
+	      <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	    </li>
+	    <!-- /tmpl_loop -->
+	  </ul>
+	  <!-- /tmpl_if -->
+	</li>
+	<li>
+	  It is contained indirectly in:
+	  <!-- tmpl_if indirect-conts --> (<!-- tmpl_var no-indirect-conts -->)
+	  <ul>
+	    <!-- tmpl_loop indirect-conts -->
+	    <li>
+	      <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	    </li>
+	    <!-- /tmpl_loop -->
+	  </ul>
+	  <!-- /tmpl_if -->
+	</li>
+	<li>
+	  Directly contains:
+	  <!-- tmpl_if direct-ins --> (<!-- tmpl_var no-direct-ins -->)
+	  <ul>
+	    <!-- tmpl_loop direct-ins -->
+	    <li>
+	      <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	    </li>
+	    <!-- /tmpl_loop -->
+	  </ul>
+	  <!-- /tmpl_if -->
+	</li>
+	<li>
+	  Indirectly contains:
+	  <!-- tmpl_if indirect-ins --> (<!-- tmpl_var no-indirect-ins -->)
+	  <ul>
+	    <!-- tmpl_loop indirect-ins -->
+	    <li>
+	      <a href="/showdes?input-data=<!-- tmpl_var val -->"><!-- tmpl_var val --></a>
+	    </li>
+	    <!-- /tmpl_loop -->
+	  </ul>
+	  <!-- /tmpl_if -->
+	</li>
+      </ul>
+  </body>
+</html>

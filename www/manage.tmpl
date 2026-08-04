@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name = "viewport" content = "width = device-width">
+    <link rel="stylesheet" type="text/css" href="mystyle.css">
+    <title>Kwanza! - Home Page</title>
+  </head>
+  <body class="public">
+    <!-- tmpl_if msg -->
+    <p class=messaggio>
+      <!-- tmpl_var msg -->
+    </p>
+    <!-- /tmpl_if -->
+    <!-- tmpl_if err -->
+    <p class=errore>
+      <!-- tmpl_var err -->
+    </p>
+    <!-- /tmpl_if -->
+    <center>
+      <h1> Kwanza!</h1>
+      <h2>Structuring, managing, and querying information from heterogeneous evidence</h2>
+      <img src="logos.jpeg" width="400" role="img">
+    </center>
+    <p>
+      This system has been developed by Renzo Orsini in the frame of the project
+      <a href="https://sites.google.com/view/ductulivesuviani/text-image-interface/the-art-of-the-stage-in-bronze-age-anatolia">
+	"The art of the stage in Bronze Age Anatolia"</a>
+      founded by the Italian Ministry of University and Research.
+    </p>
+
+    <!-- tmpl_if null_def_base -->
+    <p><span style="color:red">Important note:</span> A default Descriptions Base must still be created. For now you can only enter as administrator 
+      to create or update Dictionaries and Descriptions Bases.
+    </p>
+    <!-- tmpl_else -->
+    <p>The current Descriptions Base "<!-- tmpl_var def_base -->" has <!-- tmpl_var base_desc --></p>
+
+    <center>
+      <h2><a href="#overview">Overwiew of the system</a> - <a href="#open">Open data approach</a> - <a href="#search">Search</a> - <a href="#modify">Modify the data<a></h2>
+    </center>
+    <a id="overview"></a>
+    <h3>Overview of the Kwanza! system and its underlying conceptual-logical model</h3>
+    <p>The Kwanza! system (a Luwian imperative meaning both ‘draw!’ and ‘write!’, from the Indo-European root <em>*Kwels-</em>)
+      provides a framework  for producing, managing and querying structured datasets combining information
+      from both <strong>visual</strong> and <strong>textual</strong> evidence.
+    </p>
+    <p>
+      The conceptual-logical model adopted in the system uses rules-constrained <strong>Descriptions</strong>,
+      which are made up of <strong>Descriptors</strong> drawn from a <strong>Descriptors Dictionary</strong>.
+    </p>
+    <p>
+      While each Descriptor can represent anything perceivable (objects, actions, agents),
+      a Descriptors Dictionary organizes them through two fundamental relations:
+      <ul>
+	<li>The <strong>specialization/generalization</strong> hierarchy, where a Descriptor B represents a
+	  specialization (Subdescriptor) of another, more general one (A, Superdescriptor):
+	  e.g., <em>longbow</em> is a Subdescriptor of <em>bow</em>, which in turn is a Subdescriptor of <em>weapon</em>;
+	  <em>war scene</em> is a Subdescriptor of <em>scene</em>, etc.</li>
+	<li>The <strong>context</strong> hierarchy (or <strong>container/content</strong> hierarchy), where a Descriptor
+	  B is said to be in (or: contextually related to) Descriptor A if it represents
+	  something that is part of, carried by, or otherwise linked to A. For example, a
+	  bow can belong to a hunter or warrior, a war scene can include commanders and soldiers, a
+	  person can wear a hat, a ceremony can involve priests, etc.</li>
+      </ul>
+      All Descriptors are linked to a <strong>Root Descriptor</strong>, forming a hierarchical tree via these relations.
+    </p>
+    <p>
+      The following rules, derived from the principle according to which a Descriptor can appear
+      in any context where a Superdescriptor
+      of it is allowed, apply:
+      <ul>
+	<li><strong>Transitivity of specialization:</strong> if A > B > C, then A > C.</li>
+	<li><strong>Containment through specialization:</strong> if C is in A, and B specializes A, then C can also be in B.</li>
+	<li>
+	  <strong>Containment following specialization:</strong> if C specializes B, and B is in A, then C can also be in A.</li>
+      </ul>
+    </p>
+    <p>
+      A <strong>Description</strong> is a <strong>containment structure</strong> using the most specific Descriptors, all linked
+      (directly or via derived rules) to the Root Descriptor. Dedicated syntax allows to take into
+      account uncertain information when assembling Descriptions.
+    </p>
+
+    <p>
+      Several Descriptions, using the same Descriptors Dictionary, can be grouped into a <strong>Description
+	Base</strong>. Queries on a Description Base can be simple or advanced:
+      <ul>
+	<li>
+	  <strong>Simple queries</strong> work like keyword searches: the user enters one or more Descriptors, and
+	  results are ranked by how many match. Searches automatically include all <strong>specializations</strong>
+	  of a Descriptor (e.g., searching <em>weapon</em> also finds <em>bow</em>, <em>sword</em>, etc.).</li>
+	<li>
+	  <strong>Advanced queries</strong> use a structured context syntax, so as to define partial Descriptions.
+	  These match any Description that fits the specified structure, even if not strictly
+	  following containment rules (e.g., <em>image [bow]</em> finds images containing a <em>bow</em>, regardless of context).</li>
+      </ul>
+    </p>
+    <p>
+      In a <strong>Descriptions Base</strong>, each <strong>Description</strong> can be linked to
+      a unique <strong>Object</strong>. Each Object has
+      a unique ID, a brief natural language description, and optionally a hyperlink to external
+      resources. Objects and Descriptions are linked via shared IDs, allowing a one-to-one association.
+      However, Descriptions or Objects may exist without a corresponding match. Objects can be linked
+      to one or more <strong>Files</strong> (images, videos, texts, etc.). The system supports multiple Descriptions
+      Bases, each managing its own set of Descriptions, Objects, and Files.</p>
+    <p>
+      By combining the two core relations of specialization and context, adopting a formal yet simple
+      syntax, supporting uncertainty in data, and enabling easy data entry, the <em>Kwanza!</em> system offers
+      both great flexibility of application and the sophistication needed to capture and query complex
+      relational structures – something not achievable with simple tag-based systems, yet without the
+      rigidity and complexity of ontologies.
+    </p>
+
+    <a id="open"></a>
+    <h3>Open Data Approach</h3>
+    <p>
+      This version of Kwanza! follows the open data approach, exposing all the data inside the system with a non-proprietary
+      structured format (csv). Moreover, every data can be linked from the outside, allowing every other web site to build
+      on our own data (linked open data).
+    </p>
+    <p>
+      Here are the URI to get the data in the system. Note that all value returned is in csv format, and, since each link is an
+      URI, all special characters in a parameter, if present, must
+      be explicitly encoded in URI format. For instance, each space in an identifier or file name
+      can be substituted by the character "+".
+      <ul>
+	<li><pre>/getdictionary</pre> returns the current dictionary.
+	<li> <pre>/getdescnames</pre> returns all the description identifiers.</li>
+	<li><pre>/getdescription?desc-name=name</pre>returns all the data concerning a description stored in the system
+	  whose identifier is "name.</li>
+	<li><pre>/getobject?obj-name=name</pre> returns all the data concerning an object stored in the system
+	  whose identifier is "name".</li>
+	<li> <pre>/getobjnames</pre> returns all the identifiers of the objects.
+	  When the identifier of an object coincides with that of a description, then the
+	  description refers to that object </li>
+	<li> <pre>/getfilenamesandtypes</pre> returns all the names and mime types of the files associated to the different
+	  objects.</li>
+	<li><pre>/getfilenamesforobject?obj-name=name</pre> returns the names of the files associated to the object
+	  with the specified identifier.</li>
+	<li><pre>/getfile?file-name=name</pre> returns the file the name specified. If the file has a format that
+	  can be shown by the current browser, it is shown in a new page, otherwise it is simple downloaded.</li>
+      </ul>
+    </p>
+      
+
+    <hr class="small">
+
+    <a id="search"></a>
+    
+    <h3>Searches</h3>
+     <p>
+       This section allow to search the data in a simple way. The result comes
+       from several sources: the Dictionary, the Descriptions present
+      in the Descriptions Base, the Objects associated to the Descriptions.
+    </p>
+    <form action="public-gensearch" method="post">
+      Search text:
+      <p>
+      <input type="search" placeholder="Enter the text to search here"
+	     name="input-data" minlength="3" size="60" required>
+      </p>
+      <p>
+      <input type="submit" class="task" value="Search">
+      </p>
+    </form>
+
+    <hr class="small">
+    
+    <h3>Specialized searches</h3>
+    <p>
+      In this section, you can perform queries on specific items of the Description Base.
+    </p>
+    
+    <h4>Simple Descriptor search</h4>
+    <p>
+      Insert one or more words to be found in the Descriptors Dictionaries.
+      The result will be all the Descriptors
+      containing the word or the words inserted.
+    </p>
+    <form action="public-search-voc" method="post">
+ 	<input type="search" placeholder="Enter the text  (at least 2 characters)"
+	       name="input-data" minlength="2" size="60" required>
+      <p>
+	<input type="submit" class="task" name="dicsearch" value="Search">
+      </p>
+    </form>
+    
+    <h4>Description searches</h4>
+    <p> In this section, you can search Descriptions through based on their contents - that
+      is on the Descriptors they contain. In the first part the search is
+      performed by entering one or
+      more Descriptors
+      found within the Descriptions. In the second part, the search
+      is structured, i.e.
+      the query specifies the containment relations between the
+      Descriptors that are present in the
+      Description.
+    </p>
+    
+    <h5>Simple Search of Descriptions</h5>
+    <form action="public-simple-search" method="post">
+      <p>
+	With simple search you can specify one or more comma separated
+	Descriptors, and how many of them must be present in a
+	description to be retrieved. Any Description
+	containing at least the specified Descriptors will be retrieved
+	and displayed.
+      </p>
+      <p>
+	Note that with this type of search, if a Descriptor has specialized
+	Subdescriptors, the system will retrieve all Descriptions containing
+	not only that Descriptor but also its Subdescriptors.
+      </p>
+      <p>
+	<input type="search" placeholder="Enter descriptors here, separated by comma"
+	       name="input-data" minlength="3" size="60" required>
+      </p>
+      <p>
+	<fieldset>
+	  <input type="radio" name="mod" id="one" checked value="one">
+	  <label for="one">The Description must contain at least
+	    <input type="text" inputmode="numeric" required
+		   name="numd" pattern="\d*" value="1" size="5"/>
+	    Descriptors.
+	  </label>
+	  <br/>
+	  <input type="radio" name="mod" id="all" value="all">
+	  <label for="all">The Description must contain all the
+	    Descriptors. </label>
+	</fieldset>
+      </p>
+      <p>
+	<input type="submit" class="task" name="rsimpl" value="Simple Search">
+      </p>
+    </form>
+
+    <h5>Structured Search of Descriptors</h5>
+    <form action="public-advanced-search" method="post">
+      <p>
+	With this type of advanced search, you can define a partial structure that
+	must match, in the specified parts, the structure of a
+	Description. Any Description matching the defined structure will
+	be retrieved.
+      </p>
+      <p>
+	<textarea rows="10" cols="60" name="search-input" required>
+	</textarea>
+      </p>
+      <p>
+	<input type="submit" class="task" name="r-a" value="Advanced Search">
+      </p>
+    </form>
+
+    <h4>Natural language search for the natural language descriptions of Objects</h4>
+    <p>
+      In this section, you can search for Objects using one or more words to be found
+      in their natural language descriptions. This is a full-text search: words are
+      reduced to their root forms, common “stop words” are ignored, etc, in a kind of
+      “Google-like” search.
+    </p>
+    <form action="public-text-search" method="post">
+      <p>
+	<input type="search" placeholder="Enter the text for the search"
+	       name="input-data" size="60" required>
+      </p>
+      <p>
+	<input type="submit" class="task" name="objsearch" value="Search">
+      </p>
+    </form>		
+    
+    <!-- /tmpl_if -->
+
+    <hr class="small">
+   
+    <a id="modify"></a>
+    <h3>Modify the data</h3>
+    <p>
+      This part of the site is protected. To access it, you need a valid username and password.
+    </p>
+    
+    <form action="login" method="post">
+      Username <input type="text" name="user">
+      <br/>
+      <br/>
+      Password <input type="password" name="pwd">
+      <br/>
+      <br/>
+      <input type="submit" value="Enter">
+      <br/>
+    </form>
+    
+    <p>
+    </p>
+  </body>
+</html>
